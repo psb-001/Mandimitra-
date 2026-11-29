@@ -1,15 +1,16 @@
 import { v } from "convex/values";
 import { internalQuery, query, QueryCtx } from "./_generated/server";
-import { distanceKm, netPrice } from "./lib/pricing";
+import { distanceKm, gradePrice, netPrice } from "./lib/pricing";
 
-export async function rankMandis(ctx: QueryCtx, crop: string, qty: number, lat: number, lng: number, limit = 5) {
+export async function rankMandis(ctx: QueryCtx, crop: string, qty: number, lat: number, lng: number, limit = 5, grade = "B") {
   const prices = await ctx.db.query("prices").withIndex("by_crop", (q) => q.eq("crop", crop)).collect();
   const rows = [];
   for (const p of prices) {
     const m = await ctx.db.get(p.mandiId);
     if (!m) continue;
     const km = Math.round(distanceKm(lat, lng, m.lat, m.lng));
-    const { costsPerQtl, netPerQtl } = netPrice({ modalPrice: p.modalPrice, km, ...m });
+    const price = gradePrice(p, grade);
+    const { costsPerQtl, netPerQtl } = netPrice({ modalPrice: price, km, ...m });
     rows.push({
       mandiId: m._id,
       name: m.name,
@@ -17,7 +18,9 @@ export async function rankMandis(ctx: QueryCtx, crop: string, qty: number, lat: 
       lat: m.lat,
       lng: m.lng,
       km,
-      modalPrice: p.modalPrice,
+      modalPrice: price,
+      minPrice: p.minPrice,
+      maxPrice: p.maxPrice,
       costsPerQtl,
       netPerQtl,
       total: netPerQtl * qty,
@@ -31,8 +34,8 @@ export async function rankMandis(ctx: QueryCtx, crop: string, qty: number, lat: 
 }
 
 export const rank = query({
-  args: { crop: v.string(), qty: v.number(), lat: v.number(), lng: v.number() },
-  handler: (ctx, a) => rankMandis(ctx, a.crop, a.qty, a.lat, a.lng, Infinity),
+  args: { crop: v.string(), qty: v.number(), lat: v.number(), lng: v.number(), grade: v.optional(v.string()) },
+  handler: (ctx, a) => rankMandis(ctx, a.crop, a.qty, a.lat, a.lng, Infinity, a.grade),
 });
 
 export const rankInternal = internalQuery({

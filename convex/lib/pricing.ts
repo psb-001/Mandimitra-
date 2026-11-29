@@ -26,3 +26,17 @@ export function netPrice({ modalPrice, km, commissionPct, labourPerQtl }: MandiI
   const costs = Math.round(transport + commission + labourPerQtl);
   return { costsPerQtl: costs, netPerQtl: Math.round(modalPrice - costs) };
 }
+
+export type Grade = "A" | "B" | "C";
+
+/**
+ * Agmarknet gives min / modal / max per mandi; the spread is mostly quality.
+ * A (best) sells between modal and max, B (average) at modal, C (poor) between min and modal.
+ */
+export function gradePrice(p: { minPrice: number; modalPrice: number; maxPrice: number }, grade: string = "B") {
+  const lo = Math.min(p.minPrice || p.modalPrice, p.modalPrice);
+  const hi = Math.max(p.maxPrice || p.modalPrice, p.modalPrice);
+  if (grade === "A") return Math.round(p.modalPrice + (hi - p.modalPrice) / 2);
+  if (grade === "C") return Math.round(lo + (p.modalPrice - lo) / 2);
+  return p.modalPrice;
+}

@@ -72,7 +72,7 @@ export default function Home() {
                 <p className="text-lg font-semibold text-kumo-default">{cropLabel(p.crop)} · {p.qty} {t("qtl")}</p>
                 <p className="text-sm text-kumo-subtle">{t("grade")} {p.grade} · {t("readyDate")} {p.readyDate}</p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => nav(`/sell?crop=${p.crop}&qty=${p.qty}`)}>
+              <Button variant="ghost" size="sm" onClick={() => nav(`/sell?crop=${p.crop}&qty=${p.qty}&grade=${p.grade}`)}>
                 {t("sellBtn")} <ArrowRight />
               </Button>
               <Button variant="ghost" shape="square" size="sm" aria-label="Delete" icon={<Trash />} onClick={() => remove({ token, id: p._id })} />

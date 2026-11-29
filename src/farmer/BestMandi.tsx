@@ -24,8 +24,9 @@ export default function BestMandi() {
   const [params] = useSearchParams();
   const [crop, setCrop] = useState(params.get("crop") ?? "onion");
   const [qty, setQty] = useState(params.get("qty") ?? "20");
+  const [grade, setGrade] = useState(params.get("grade") ?? "B");
   const q = Math.max(1, Number(qty) || 1);
-  const r = useStableQuery(api.mandis.rank, me ? { crop, qty: q, lat: me.lat, lng: me.lng } : "skip");
+  const r = useStableQuery(api.mandis.rank, me ? { crop, qty: q, lat: me.lat, lng: me.lng, grade } : "skip");
   const lots = useQuery(api.lots.nearby, { token });
   const cropLots = lots?.filter((l) => l.crop === crop && !l.joined) ?? [];
   const best = r?.top[0];
@@ -51,6 +52,13 @@ export default function BestMandi() {
         <span className="text-sm font-medium text-kumo-default">{t("qty")}</span>
         <Input aria-label={t("qty")} type="number" inputMode="decimal" min={1} value={qty} onChange={(e) => setQty(e.target.value)} size="sm" className="w-16 text-right" />
       </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium text-kumo-default">{t("grade")}</span>
+        <Tabs value={grade} onValueChange={(v) => setGrade(v as string)} className="w-40"
+          tabs={["A", "B", "C"].map((g) => ({ value: g, label: g }))} />
+      </div>
+      <p className="-mt-2 text-xs text-kumo-subtle">{t("gradeHint")}</p>
 
       {r === undefined ? (
         <div className="grid h-40 place-items-center"><Loader /></div>
@@ -94,7 +102,9 @@ export default function BestMandi() {
             </LayerCard>
           ))}
 
-          <p className="text-xs text-kumo-subtle">{t("source")}: Agmarknet, {best.date} · {t("mayChange")}</p>
+          <p className="text-xs text-kumo-subtle">
+            {t("source")}: Agmarknet, {best.date} · {short(best.name)} {t("todayRange")} {rupee(best.minPrice)}–{rupee(best.maxPrice)}{t("perQtl")} · {t("mayChange")}
+          </p>
 
           {cropLots.length > 0 && (
             <div className="flex items-center justify-between gap-3 rounded-lg bg-kumo-contrast p-4 text-kumo-base">

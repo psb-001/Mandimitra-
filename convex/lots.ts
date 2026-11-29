@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import { mutation, query, MutationCtx } from "./_generated/server";
 import { Doc, Id } from "./_generated/dataModel";
 import { getUser, requireUser } from "./auth";
-import { distanceKm, netPrice } from "./lib/pricing";
+import { distanceKm, gradePrice, netPrice } from "./lib/pricing";
 
 const firstName = (n: string) => n.split(" ")[0];
 
@@ -11,10 +11,10 @@ async function estNetPerQtl(ctx: MutationCtx, lot: Doc<"lots">, pricePerQtl?: nu
   if (!m) return 0;
   const price =
     pricePerQtl ??
-    (await ctx.db.query("prices").withIndex("by_crop", (q) => q.eq("crop", lot.crop)).collect()).find(
-      (p) => p.mandiId === m._id,
-    )?.modalPrice ??
-    0;
+    (await (async () => {
+      const p = (await ctx.db.query("prices").withIndex("by_crop", (q) => q.eq("crop", lot.crop)).collect()).find((x) => x.mandiId === m._id);
+      return p ? gradePrice(p, lot.grade) : 0;
+    })());
   const km = Math.round(distanceKm(lot.pickupLat, lot.pickupLng, m.lat, m.lng));
   return netPrice({ modalPrice: price, km, commissionPct: m.commissionPct, labourPerQtl: m.labourPerQtl }, true).netPerQtl;
 }
