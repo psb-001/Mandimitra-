@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       // New deploys take over open tabs immediately instead of on the next visit.
-      includeAssets: ["icon.svg", "apple-touch-icon.png"],
+      includeAssets: ["icon.svg", "favicon.svg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
