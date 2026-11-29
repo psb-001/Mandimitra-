@@ -1,3 +1,4 @@
+import { PhotoStrip } from "../components/PhotoProof";
 import InstallApp from "../components/InstallApp";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
@@ -71,6 +72,7 @@ export default function Home() {
               <div className="flex-1">
                 <p className="text-lg font-semibold text-kumo-default">{cropLabel(p.crop)} · {p.qty} {t("qtl")}</p>
                 <p className="text-sm text-kumo-subtle">{t("grade")} {p.grade} · {t("readyDate")} {p.readyDate}</p>
+                {!!p.photos?.length && <div className="mt-2"><PhotoStrip photos={p.photos} size={48} /></div>}
               </div>
               <Button variant="ghost" size="sm" onClick={() => nav(`/sell?crop=${p.crop}&qty=${p.qty}&grade=${p.grade}`)}>
                 {t("sellBtn")} <ArrowRight />

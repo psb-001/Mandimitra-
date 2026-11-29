@@ -58,6 +58,25 @@ export default defineSchema({
     qty: v.number(),
     grade: v.string(),
     readyDate: v.string(),
+    // Geotagged photo proof of the claimed grade (see convex/produce.ts).
+    photos: v.optional(
+      v.array(
+        v.object({
+          storageId: v.id("_storage"),
+          deviceLat: v.number(),
+          deviceLng: v.number(),
+          accuracyM: v.optional(v.number()),
+          exifLat: v.optional(v.number()),
+          exifLng: v.optional(v.number()),
+          takenAt: v.optional(v.number()),
+          source: v.union(v.literal("camera"), v.literal("gallery")),
+          uploadedAt: v.number(),
+          verdict: v.string(),
+          fromFarmKm: v.number(),
+          exifGapKm: v.optional(v.number()),
+        }),
+      ),
+    ),
   }).index("by_farmer", ["farmerId"]),
 
   lots: defineTable({

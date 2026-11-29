@@ -176,3 +176,37 @@ nav a[aria-current="page"] { color: var(--duo-green) !important; }
 
 /* Money in hand: the hero number, in brand green */
 .text-3xl.font-bold, .text-2xl.font-bold:not(h1) { color: var(--duo-green-dark) !important; }
+
+
+/* ── Lot progress path (Duolingo-style nodes) ── */
+.duo-steps { position: relative; }
+.duo-step { position: relative; }
+.duo-step:not(:last-child)::after {           /* connector to the next node */
+  content: ""; position: absolute; top: 18px; left: calc(50% + 22px); right: calc(-50% + 22px);
+  height: 5px; border-radius: 9999px; background: var(--duo-swan);
+}
+.duo-step[data-state="done"]:not(:last-child)::after { background: var(--duo-green); }
+.duo-node { border: 2px solid var(--duo-swan); border-bottom-width: 4px; background: #fff; color: var(--duo-hare); }
+.duo-step[data-state="done"] .duo-node { background: var(--duo-green); border-color: var(--duo-green-dark); color: #fff; }
+.duo-step[data-state="current"] .duo-node {
+  background: var(--duo-yellow); border-color: #e0a800; color: #fff;
+  box-shadow: 0 0 0 4px var(--duo-yellow-light);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duo-step[data-state="current"] .duo-node { animation: duo-bob 1.6s ease-in-out infinite; }
+  @keyframes duo-bob { 50% { transform: translateY(-3px); } }
+}
+
+/* ── Switch: Duolingo green instead of Tailwind blue ── */
+[data-kumo-component="Switch"][aria-checked="true"] { background: var(--duo-green) !important; --tw-ring-color: var(--duo-green-dark) !important; }
+[data-kumo-component="Switch"][aria-checked="false"] { background: var(--duo-swan) !important; }
+
+/* ── Select triggers match inputs (polar fill, 2px border, bold) ── */
+[data-kumo-component="Select"][data-kumo-part="trigger"] {
+  background: var(--duo-polar) !important; border: 2px solid var(--duo-swan) !important;
+  --tw-ring-shadow: 0 0 #0000 !important; box-shadow: none !important;
+  border-radius: var(--duo-radius) !important; font-weight: 700 !important; color: var(--duo-eel) !important;
+}
+
+/* Field labels: bold like Duolingo form labels */
+label { font-weight: 800 !important; color: #3c3c3c; }

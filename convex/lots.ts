@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { mutation, query, MutationCtx } from "./_generated/server";
 import { Doc, Id } from "./_generated/dataModel";
 import { getUser, requireUser } from "./auth";
+import { photoViews } from "./produce";
 import { distanceKm, gradePrice, netPrice } from "./lib/pricing";
 
 const firstName = (n: string) => n.split(" ")[0];
@@ -174,7 +175,17 @@ export const detail = query({
         .withIndex("by_lot", (q) => q.eq("lotId", lotId))
         .filter((q) => q.eq(q.field("farmerId"), m.farmerId))
         .first();
-      members.push({ id: m._id, label: `${firstName(f?.name ?? "")} · ${f?.village ?? ""}`, qty: m.qty, payment });
+      // Grade proof: the member's latest listing of this crop, with its geotagged photos.
+      const listing = (await ctx.db.query("produce").withIndex("by_farmer", (q) => q.eq("farmerId", m.farmerId)).order("desc").collect())
+        .find((p) => p.crop === lot.crop);
+      members.push({
+        id: m._id,
+        label: `${firstName(f?.name ?? "")} · ${f?.village ?? ""}`,
+        qty: m.qty,
+        payment,
+        claimedGrade: listing?.grade ?? null,
+        photos: listing ? await photoViews(ctx, listing) : [],
+      });
     }
     return { ...(await lotView(ctx, lot)), members };
   },

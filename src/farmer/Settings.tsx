@@ -33,7 +33,7 @@ export default function Settings() {
         <Switch label={t("consent")} checked={!!me?.locationConsent} onCheckedChange={(c) => update({ token, locationConsent: !!c })} />
       </LayerCard>
       <InstallApp />
-      <DemoSwitch />
+      <LayerCard className="p-4"><DemoSwitch /></LayerCard>
       <Button variant="secondary-destructive" size="lg" icon={<SignOut />} onClick={logout} className="w-full justify-center">{t("logout")}</Button>
     </div>
   );

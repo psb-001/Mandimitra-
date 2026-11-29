@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { useTranslation } from "react-i18next";
 import { Banner, Button, Dialog, Empty, Input, LayerCard, Loader, Meter, Tabs } from "@cloudflare/kumo";
-import { Phone, UsersThree } from "@phosphor-icons/react";
+import { Check, CurrencyInr, Handshake, Phone, Truck, UsersThree } from "@phosphor-icons/react";
 import { api } from "../../convex/_generated/api";
 import { useStableQuery } from "../lib/useStableQuery";
 import { Doc, Id } from "../../convex/_generated/dataModel";
@@ -35,17 +35,26 @@ export default function Lots() {
 const STEPS = ["open", "buyer", "truck", "sold"];
 
 /** Lot progress: joined/open → buyer found → truck assigned → paid. */
+const STEP_ICON = [UsersThree, Handshake, Truck, CurrencyInr];
+
+/** Lot progress as Duolingo-style path nodes: joined/open → buyer → truck → paid. */
 function LotSteps({ status, first }: { status: string; first: string }) {
   const { t } = useTranslation();
   const at = STEPS.indexOf(status);
   return (
-    <ol className="grid grid-cols-4 text-center text-xs">
-      {[first, "buyer", "truck", "paid"].map((s, i) => (
-        <li key={s} className="flex flex-col items-center gap-1">
-          <span className={`size-4 rounded-full ${i <= at ? "bg-kumo-brand" : "ring ring-kumo-line"}`} />
-          <span className={i <= at ? "font-semibold text-kumo-default" : "text-kumo-subtle"}>{t(s)}</span>
-        </li>
-      ))}
+    <ol className="duo-steps grid grid-cols-4 text-center text-xs">
+      {[first, "buyer", "truck", "paid"].map((s, i) => {
+        const Icon = STEP_ICON[i];
+        const state = i < at ? "done" : i === at ? "current" : "todo";
+        return (
+          <li key={s} className="duo-step flex flex-col items-center gap-1.5" data-state={state}>
+            <span className="duo-node grid size-10 place-items-center rounded-full">
+              {state === "done" ? <Check size={20} weight="bold" /> : <Icon size={20} weight="fill" />}
+            </span>
+            <span className={state === "todo" ? "font-bold text-kumo-subtle" : "font-extrabold text-kumo-default"}>{t(s)}</span>
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -10,6 +10,7 @@ import { useCrops } from "../lib/crops";
 import { errMsg, rupee } from "../lib/format";
 import { Row, StatusBadge } from "../components/ui";
 import { FpoHeader } from "./FpoShell";
+import { PhotoStrip, VerdictBadge } from "../components/PhotoProof";
 
 /** D3 · Lot Detail */
 export default function LotDetail() {
@@ -55,7 +56,7 @@ export default function LotDetail() {
             <Table>
               <Table.Header>
                 <Table.Row>
-                  <Table.Head>{t("farmer")}</Table.Head><Table.Head>{t("qty")}</Table.Head><Table.Head>{t("amount")}</Table.Head>
+                  <Table.Head>{t("farmer")}</Table.Head><Table.Head>{t("qty")}</Table.Head><Table.Head>{t("gradeProof")}</Table.Head><Table.Head>{t("amount")}</Table.Head>
                   <Table.Head>{t("reference")}</Table.Head><Table.Head>{t("action")}</Table.Head>
                 </Table.Row>
               </Table.Header>
@@ -64,6 +65,15 @@ export default function LotDetail() {
                   <Table.Row key={m.id}>
                     <Table.Cell className="font-semibold">{m.label}</Table.Cell>
                     <Table.Cell>{m.qty} {t("qtl")}</Table.Cell>
+                    <Table.Cell>
+                      <div className="flex flex-col gap-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-kumo-subtle">{t("claimed")} {m.claimedGrade ?? "—"}</span>
+                          {m.photos[0] && <VerdictBadge verdict={m.photos[0].verdict} />}
+                        </div>
+                        <PhotoStrip photos={m.photos} size={44} />
+                      </div>
+                    </Table.Cell>
                     <Table.Cell>{m.payment ? rupee(m.payment.amount) : "—"}</Table.Cell>
                     <Table.Cell>
                       {m.payment?.status === "paid" ? m.payment.reference : m.payment && (

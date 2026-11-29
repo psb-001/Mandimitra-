@@ -12,6 +12,7 @@ import type * as auth from "../auth.js";
 import type * as crons from "../crons.js";
 import type * as http from "../http.js";
 import type * as lib_crops from "../lib/crops.js";
+import type * as lib_photoCheck from "../lib/photoCheck.js";
 import type * as lib_pricing from "../lib/pricing.js";
 import type * as lib_villages from "../lib/villages.js";
 import type * as lots from "../lots.js";
@@ -32,6 +33,7 @@ declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   http: typeof http;
   "lib/crops": typeof lib_crops;
+  "lib/photoCheck": typeof lib_photoCheck;
   "lib/pricing": typeof lib_pricing;
   "lib/villages": typeof lib_villages;
   lots: typeof lots;
