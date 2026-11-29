@@ -21,6 +21,7 @@ type Line = { who: "you" | "agent" | "tool"; text: string };
 /** M7 · Voice Conversation */
 
 // Mobile browsers (Brave/Chrome on Android, iOS Safari) hold audio back until a tap.
+type Lang = "mr" | "hi" | "en";
 const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const unlockAudio = unlockAllAudio;
 const playAgentAudio = unlockAllAudio;
@@ -34,7 +35,7 @@ export default function Voice() {
 }
 
 function VoiceInner() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const nav = useNavigate();
   const { me } = useSession();
   const convex = useConvex();
@@ -131,6 +132,8 @@ function VoiceInner() {
     return () => document.removeEventListener("pointerdown", kick);
   }, []);
 
+  const lang = (["mr", "hi", "en"].includes(i18n.language?.slice(0, 2)) ? i18n.language.slice(0, 2) : "mr") as Lang;
+
   async function start(textOnly: boolean, transport: "webrtc" | "websocket" = IS_MOBILE ? "websocket" : "webrtc") {
     const produce = warm.current.produce ?? produceText(await myProduce().catch(() => []));
     // A pre-fetched token skips one round trip; it is single-use, so take it and refill.
@@ -146,8 +149,11 @@ function VoiceInner() {
       connectionType: useWebrtc ? "webrtc" : "websocket",
       textOnly,
       dynamicVariables: { farmer_name: me?.name.split(" ")[0] ?? "", village: me?.village ?? "", produce },
-      // No language override: the agent starts in Marathi and auto-detects Hindi/English from speech.
-      ...(textOnly ? { overrides: { conversation: { textOnly: true } } } : {}),
+      // Start in the language picked in the app; the agent still switches if the farmer speaks another.
+      overrides: {
+        agent: { language: lang },
+        ...(textOnly ? { conversation: { textOnly: true } } : {}),
+      },
       clientTools: { get_best_mandi: getBestMandi, get_my_produce: getMyProduce },
       onConnect: () => {
         connected = true;
