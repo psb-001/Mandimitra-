@@ -165,10 +165,14 @@ src/i18n/          English, Hindi, Marathi strings
 
 ## Roadmap
 
-- Feature-phone access: farmers call a number and talk to the same agent (IVR / SIP).
-- AI-assisted grading from photos.
-- Buyer app with bids on group lots.
-- SMS / WhatsApp price alerts.
+- **Buyer portal:** verified buyers (KYC/GST) see open collective lots and place bids.
+- **Weighing records:** weighbridge slip photo, actual vs declared weight per farmer, and payout recomputed from actual weight.
+- **Farmer-declared costs:** enter your own transport quote or vehicle, and net realization updates.
+- **Buyer quality specs** per crop (size, moisture, colour) inside the grade explainer.
+- **Logistics:** transporter app, truck booking and live GPS tracking.
+- **Impact reports:** payment cycle time, lots matched, price uplift per FPO.
+- **Feature-phone access:** farmers call a number and talk to the same agent (IVR / SIP).
+- **AI-assisted grading** from photos, plus SMS / WhatsApp price alerts.
 
 ## Team
 
