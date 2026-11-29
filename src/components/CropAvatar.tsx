@@ -1,4 +1,4 @@
-import { useState } from "react";
+import CropArt from "./CropArt";
 
 // Flat colour per crop (Duolingo palette); fallback picks from the palette by name.
 const COLOR: Record<string, string> = {
@@ -18,20 +18,14 @@ function colorFor(key: string) {
   return PALETTE[h % PALETTE.length];
 }
 
-/** Crop tile: uses /crops/<key>.png when it exists, else a coloured letter tile. */
-export default function CropAvatar({ crop, label, size = 44 }: { crop: string; label: string; size?: number }) {
-  const [img, setImg] = useState(true);
+/** Crop tile: a cartoon character per crop (same style as the Mitra mascot) on a soft tint. */
+export default function CropAvatar({ crop, size = 44 }: { crop: string; label?: string; size?: number }) {
   const bg = colorFor(crop);
-  const light = ["#ffc800", "#ffffff", "#a5ed6e", "#89e219", "#e6c35c"].includes(bg);
   return (
-    <span className="crop-avatar grid shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-b-4 font-black"
-      style={{ width: size, height: size, background: img ? "#fff" : bg, borderColor: "rgba(0,0,0,.15)", color: light ? "#3c3c3c" : "#fff", fontSize: size * 0.42 }}
+    <span className="crop-avatar grid shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-b-4"
+      style={{ width: size, height: size, background: `color-mix(in srgb, ${bg} 22%, white)`, borderColor: "rgba(0,0,0,.12)" }}
       aria-hidden="true">
-      {img ? (
-        <img src={`/crops/${crop}.png`} alt="" className="size-full object-contain p-0.5" onError={() => setImg(false)} />
-      ) : (
-        (label.trim()[0] ?? "?").toUpperCase()
-      )}
+      <CropArt crop={crop} color={bg} size={size * 0.86} />
     </span>
   );
 }
