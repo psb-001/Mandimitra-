@@ -1,3 +1,5 @@
+import LocationStatus from "../components/LocationStatus";
+import { useLocationPermission } from "../lib/useLocation";
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation } from "convex/react";
@@ -8,7 +10,7 @@ import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
 import { useSession, useToken } from "../lib/session";
 import { errMsg } from "../lib/format";
-import { currentLocation, readExif, shrink, uploadTo } from "../lib/photo";
+import { readExif, shrink, uploadTo } from "../lib/photo";
 import { checkPhoto } from "../../convex/lib/photoCheck";
 import { CropPicker } from "../components/ui";
 import { VerdictBadge } from "../components/PhotoProof";
@@ -42,6 +44,8 @@ export default function AddProduce() {
   const [shots, setShots] = useState<Shot[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const loc = useLocationPermission();
+  const [asking, setAsking] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
 
@@ -53,7 +57,7 @@ export default function AddProduce() {
     setBusy(true);
     try {
       // Location is mandatory: it ties the photo to where the farmer actually is.
-      const pos = await currentLocation().catch(() => {
+      const pos = await loc.request().catch(() => {
         throw new Error(t("needLocation"));
       });
       for (const file of files) {
@@ -111,6 +115,8 @@ export default function AddProduce() {
           <p className="font-extrabold text-kumo-default">{t("photoProof", { grade })}</p>
           <p className="text-sm text-kumo-subtle">{t("photoProofSub")}</p>
         </div>
+        <LocationStatus state={loc.state} accuracy={loc.accuracy} busy={asking}
+          onAllow={async () => { setAsking(true); setErr(""); await loc.request().catch(() => {}); setAsking(false); }} />
         {shots.length > 0 && (
           <div className="flex flex-wrap gap-3">
             {shots.map((s, i) => {
@@ -132,10 +138,10 @@ export default function AddProduce() {
         )}
         {shots.length < MAX_PHOTOS && (
           <div className="grid grid-cols-2 gap-2">
-            <Button type="button" variant="secondary" icon={<Camera weight="fill" />} disabled={busy} onClick={() => cameraRef.current?.click()} className="justify-center">
+            <Button type="button" variant="secondary" icon={<Camera weight="fill" />} disabled={busy || loc.state === "denied"} onClick={() => cameraRef.current?.click()} className="justify-center">
               {t("takePhoto")}
             </Button>
-            <Button type="button" variant="secondary" icon={<Images weight="fill" />} disabled={busy} onClick={() => galleryRef.current?.click()} className="justify-center">
+            <Button type="button" variant="secondary" icon={<Images weight="fill" />} disabled={busy || loc.state === "denied"} onClick={() => galleryRef.current?.click()} className="justify-center">
               {t("fromGallery")}
             </Button>
           </div>

@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { Route, Routes, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@cloudflare/kumo";
-import { SquaresFour, Package, UsersThree, CurrencyInr, SignOut, Plus } from "@phosphor-icons/react";
+import { SquaresFour, Package, UsersThree, CurrencyInr, SignOut, Plus, Images } from "@phosphor-icons/react";
 import { useSession } from "../lib/session";
 import LangSwitch from "../components/LangSwitch";
 import Overview from "./Overview";
@@ -12,6 +12,7 @@ import NewLot from "./NewLot";
 import LotDetail from "./LotDetail";
 import Payments from "./Payments";
 import Farmers from "./Farmers";
+import Photos from "./Photos";
 
 export default function FpoShell() {
   const { t } = useTranslation();
@@ -22,6 +23,7 @@ export default function FpoShell() {
     { to: "/", icon: SquaresFour, label: t("overview"), color: "var(--duo-green)" },
     { to: "/lots/new", icon: Package, label: t("newLot"), color: "var(--duo-orange)" },
     { to: "/farmers", icon: UsersThree, label: t("farmers"), color: "var(--duo-blue)" },
+    { to: "/photos", icon: Images, label: t("photosNav"), color: "#ce82ff" },
     { to: "/payments", icon: CurrencyInr, label: t("payments"), color: "var(--duo-yellow)" },
   ];
   const active = (to: string) => (to === "/" ? pathname === "/" || pathname.startsWith("/lots/") && pathname !== "/lots/new" : pathname === to);
@@ -58,6 +60,7 @@ export default function FpoShell() {
           <Route path="/lots/:id" element={<LotDetail />} />
           <Route path="/payments" element={<Payments />} />
           <Route path="/farmers" element={<Farmers />} />
+          <Route path="/photos" element={<Photos />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

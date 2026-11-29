@@ -1,3 +1,5 @@
+import LocationStatus from "../components/LocationStatus";
+import { useLocationPermission } from "../lib/useLocation";
 import InstallApp from "../components/InstallApp";
 import DemoSwitch from "../components/DemoSwitch";
 import { useMutation } from "convex/react";
@@ -15,6 +17,7 @@ export default function Settings() {
   const token = useToken();
   const { me, logout } = useSession();
   const update = useMutation(api.auth.updateSettings);
+  const loc = useLocationPermission();
 
   return (
     <div className="flex flex-col gap-4">
@@ -30,7 +33,15 @@ export default function Settings() {
         <LangSwitch onChange={(lang) => update({ token, lang })} />
       </LayerCard>
       <LayerCard className="p-4">
-        <Switch label={t("consent")} checked={!!me?.locationConsent} onCheckedChange={(c) => update({ token, locationConsent: !!c })} />
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-extrabold text-kumo-default">{t("consent")}</span>
+          <Switch aria-label={t("consent")} checked={!!me?.locationConsent && loc.state === "granted"}
+            onCheckedChange={async (c) => {
+              if (!c) return update({ token, locationConsent: false });
+              try { await loc.request(); await update({ token, locationConsent: true }); } catch { /* status below explains */ }
+            }} />
+        </div>
+        {loc.state !== "granted" && <div className="mt-3"><LocationStatus state={loc.state} onAllow={async () => { try { await loc.request(); await update({ token, locationConsent: true }); } catch {} }} /></div>}
       </LayerCard>
       <InstallApp />
       <LayerCard className="p-4"><DemoSwitch /></LayerCard>

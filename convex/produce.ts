@@ -71,3 +71,30 @@ export const remove = mutation({
     await ctx.db.delete(id);
   },
 });
+
+/** FPO: every produce listing from farmers in this FPO, with photo proof and contact details. */
+export const forFpo = query({
+  args: { token: v.string() },
+  handler: async (ctx, { token }) => {
+    const u = await requireUser(ctx, token, "fpo");
+    if (!u.fpoId) return [];
+    const farmers = (await ctx.db.query("users").collect()).filter((f) => f.role === "farmer" && f.fpoId === u.fpoId);
+    const out = [];
+    for (const f of farmers) {
+      const items = await ctx.db.query("produce").withIndex("by_farmer", (q) => q.eq("farmerId", f._id)).collect();
+      for (const p of items) {
+        out.push({
+          _id: p._id,
+          crop: p.crop,
+          qty: p.qty,
+          grade: p.grade,
+          readyDate: p.readyDate,
+          farmer: { name: f.name, phone: f.phone, village: f.village },
+          photos: await photoViews(ctx, p),
+          latest: Math.max(p._creationTime, ...(p.photos ?? []).map((x) => x.uploadedAt)),
+        });
+      }
+    }
+    return out.sort((a, b) => b.latest - a.latest);
+  },
+});
