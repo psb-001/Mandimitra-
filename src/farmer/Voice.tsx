@@ -18,6 +18,28 @@ const AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID as string | undefined;
 type Line = { who: "you" | "agent" | "tool"; text: string };
 
 /** M7 · Voice Conversation */
+
+// Mobile browsers (Brave/Chrome on Android, iOS Safari) block audio that starts outside a tap.
+// Unlock audio inside the tap, and keep nudging the agent's <audio> elements to play.
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+let audioCtx: AudioContext | null = null;
+function unlockAudio() {
+  try {
+    audioCtx ??= new (window.AudioContext || (window as any).webkitAudioContext)();
+    if (audioCtx.state === "suspended") void audioCtx.resume();
+    const b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource();
+    src.buffer = b; src.connect(audioCtx.destination); src.start(0);
+  } catch { /* no Web Audio */ }
+  playAgentAudio();
+}
+function playAgentAudio() {
+  document.querySelectorAll("audio").forEach((a) => {
+    a.muted = false;
+    a.volume = 1;
+    if (a.paused && a.srcObject) a.play().catch(() => {});
+  });
+}
+
 export default function Voice() {
   return (
     <ConversationProvider>
@@ -109,7 +131,13 @@ function VoiceInner() {
     });
   }
 
-  async function start(textOnly: boolean, transport: "webrtc" | "websocket" = "webrtc") {
+  useEffect(() => {
+    const kick = () => playAgentAudio();
+    document.addEventListener("pointerdown", kick);
+    return () => document.removeEventListener("pointerdown", kick);
+  }, []);
+
+  async function start(textOnly: boolean, transport: "webrtc" | "websocket" = IS_MOBILE ? "websocket" : "webrtc") {
     const produce = warm.current.produce ?? produceText(await myProduce().catch(() => []));
     // A pre-fetched token skips one round trip; it is single-use, so take it and refill.
     const fresh = warm.current.token && Date.now() - warm.current.at < 5 * 60 * 1000 ? warm.current.token : undefined;
@@ -129,6 +157,8 @@ function VoiceInner() {
       clientTools: { get_best_mandi: getBestMandi, get_my_produce: getMyProduce },
       onConnect: () => {
         connected = true;
+        // The agent's audio track arrives just after connect; make sure it plays.
+        [0, 300, 1000, 2500].forEach((ms) => setTimeout(playAgentAudio, ms));
         prefetchToken();
         // A typed message queued before connecting is sent once the socket is up.
         if (pendingText.current) {
@@ -158,6 +188,7 @@ function VoiceInner() {
   }
 
   async function toggleMic(typedFirst = false) {
+    unlockAudio();
     setErr("");
     if (live && !typedFirst) return conv.endSession();
     if (!AGENT_ID) return setErr("VITE_ELEVENLABS_AGENT_ID missing in .env.local");
@@ -230,11 +261,11 @@ function VoiceInner() {
         <LangSwitch />
       </header>
 
-      <ul className="flex flex-1 flex-col gap-3 overflow-y-auto" aria-live="polite">
+      <div className="mb-2 flex shrink-0 justify-center">
+        <Mascot size={72} mood={conv.isSpeaking ? "talk" : lines.at(-1)?.who === "tool" ? "think" : live ? "happy" : "wave"} />
+      </div>
+      <ul className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto" aria-live="polite">
         {lines.length === 0 && <li className="self-start rounded-lg bg-kumo-recessed px-4 py-3 text-kumo-default">{t("voiceHint")}</li>}
-        <li className="pointer-events-none sticky top-0 z-10 -mb-2 flex justify-center">
-          <Mascot size={88} mood={conv.isSpeaking ? "talk" : lines.at(-1)?.who === "tool" ? "think" : live ? "happy" : "wave"} />
-        </li>
         {lines.map((l, i) =>
           l.who === "tool" ? (
             <li key={i}><Eyebrow>{l.text}</Eyebrow></li>
