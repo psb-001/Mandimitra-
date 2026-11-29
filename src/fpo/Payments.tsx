@@ -47,8 +47,8 @@ export default function Payments() {
               {rows.map((p) => (
                 <Table.Row key={p._id}>
                   <Table.Cell className="font-semibold">{p.farmer}</Table.Cell>
-                  <Table.Cell>#{p.lotCode}</Table.Cell>
-                  <Table.Cell className="font-semibold">{rupee(p.amount)}</Table.Cell>
+                  <Table.Cell className="font-black text-[var(--duo-blue)]">#{p.lotCode}</Table.Cell>
+                  <Table.Cell className="font-black text-[var(--duo-green-dark)]">{rupee(p.amount)}</Table.Cell>
                   <Table.Cell><StatusBadge status={p.status} /></Table.Cell>
                   <Table.Cell>{p.reference ? `${p.method} · ${p.reference}` : "—"}</Table.Cell>
                   <Table.Cell>
@@ -64,7 +64,7 @@ export default function Payments() {
                         <Button type="submit" variant="primary" size="sm">{t("save")}</Button>
                       </form>
                     ) : (
-                      <Button variant="outline" size="sm" onClick={() => setEditing(p._id)}>{t("markPaid")}</Button>
+                      <Button variant="primary" size="sm" onClick={() => setEditing(p._id)}>{t("markPaid")}</Button>
                     ))}
                   </Table.Cell>
                 </Table.Row>

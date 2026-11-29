@@ -1,3 +1,4 @@
+import Mascot from "../components/Mascot";
 import DemoSwitch from "../components/DemoSwitch";
 import { ReactNode } from "react";
 import { Route, Routes, Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -18,29 +19,39 @@ export default function FpoShell() {
   const { pathname } = useLocation();
   const { me, logout } = useSession();
   const items = [
-    { to: "/", icon: SquaresFour, label: t("overview") },
-    { to: "/lots/new", icon: Package, label: t("newLot") },
-    { to: "/farmers", icon: UsersThree, label: t("farmers") },
-    { to: "/payments", icon: CurrencyInr, label: t("payments") },
+    { to: "/", icon: SquaresFour, label: t("overview"), color: "var(--duo-green)" },
+    { to: "/lots/new", icon: Package, label: t("newLot"), color: "var(--duo-orange)" },
+    { to: "/farmers", icon: UsersThree, label: t("farmers"), color: "var(--duo-blue)" },
+    { to: "/payments", icon: CurrencyInr, label: t("payments"), color: "var(--duo-yellow)" },
   ];
   const active = (to: string) => (to === "/" ? pathname === "/" || pathname.startsWith("/lots/") && pathname !== "/lots/new" : pathname === to);
 
   return (
     <div className="flex min-h-full bg-kumo-canvas">
       <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-1 border-r border-kumo-line bg-kumo-base p-4">
-        <p className="mb-6 px-2 text-lg font-bold text-kumo-default">{t("appName")} <span className="text-xs font-normal text-kumo-subtle">FPO</span></p>
-        {items.map(({ to, icon: Icon, label }) => (
-          <Button key={to} variant={active(to) ? "secondary" : "ghost"} icon={<Icon size={18} />} className="w-full !justify-start" onClick={() => nav(to)}>
-            {label}
-          </Button>
+        <div className="mb-6 flex items-center gap-2 px-1">
+          <Mascot mood="happy" size={44} />
+          <div>
+            <p className="text-xl leading-tight font-black text-[var(--duo-green)]">{t("appName")}</p>
+            <p className="text-xs font-extrabold tracking-widest text-kumo-subtle uppercase">FPO</p>
+          </div>
+        </div>
+        {items.map(({ to, icon: Icon, label, color }) => (
+          <button key={to} type="button" onClick={() => nav(to)} data-active={active(to) || undefined}
+            className="fpo-nav flex w-full items-center gap-3 rounded-xl border-2 border-transparent px-2 py-2 text-left font-extrabold tracking-wide text-kumo-subtle uppercase">
+            <span className="grid size-9 place-items-center rounded-xl text-white" style={{ background: color }}><Icon size={20} weight="fill" /></span>
+            <span className="text-sm">{label}</span>
+          </button>
         ))}
         <div className="mt-auto">
-          <p className="px-2 text-sm text-kumo-subtle">{me?.name}</p>
-          <DemoSwitch />
+          <div className="mb-2 rounded-xl border-2 border-b-4 border-kumo-line p-3">
+            <p className="mb-2 font-extrabold text-kumo-default">{me?.name}</p>
+            <DemoSwitch />
+          </div>
           <Button variant="ghost" icon={<SignOut />} className="!justify-start w-full" onClick={logout}>{t("logout")}</Button>
         </div>
       </aside>
-      <main className="min-w-0 flex-1 px-8 py-7">
+      <main className="fpo-main min-w-0 flex-1 px-8 py-7">
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/lots/new" element={<NewLot />} />

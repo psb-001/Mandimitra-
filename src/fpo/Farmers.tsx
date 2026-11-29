@@ -1,3 +1,4 @@
+import CropAvatar from "../components/CropAvatar";
 import { useQuery } from "convex/react";
 import { useTranslation } from "react-i18next";
 import { Empty, LayerCard, Table } from "@cloudflare/kumo";
@@ -32,7 +33,14 @@ export default function Farmers() {
                   <Table.Cell className="font-semibold">{f.name}</Table.Cell>
                   <Table.Cell>{f.village}</Table.Cell>
                   <Table.Cell>{LANG_LABEL[f.lang]}</Table.Cell>
-                  <Table.Cell>{f.produce.map((p) => { const [c, q] = p.split(" "); return `${cropLabel(c)} ${q} ${t("qtl")}`; }).join(", ") || "—"}</Table.Cell>
+                  <Table.Cell>
+                    <div className="flex flex-wrap gap-2">
+                      {f.produce.length ? f.produce.map((p) => {
+                        const [c, q] = p.split(" ");
+                        return <span key={p} className="flex items-center gap-1.5 rounded-xl border-2 border-kumo-line px-2 py-1 font-bold"><CropAvatar crop={c} label={cropLabel(c)} size={24} />{cropLabel(c)} {q} {t("qtl")}</span>;
+                      }) : "—"}
+                    </div>
+                  </Table.Cell>
                   <Table.Cell>{f.lots}</Table.Cell>
                 </Table.Row>
               ))}

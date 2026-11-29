@@ -246,3 +246,19 @@ label { font-weight: 800 !important; color: #3c3c3c; }
 main { background:
   radial-gradient(600px 260px at 100% -40px, rgba(88,204,2,.10), transparent 70%),
   radial-gradient(500px 240px at -10% 0, rgba(28,176,246,.08), transparent 70%); }
+
+
+/* ── FPO desktop ── */
+.fpo-nav:hover { background: var(--duo-polar); }
+.fpo-nav[data-active] { background: var(--duo-green-light); border-color: var(--duo-lime); color: var(--duo-green-dark); }
+.fpo-main { background:
+  radial-gradient(900px 320px at 100% -60px, rgba(88,204,2,.10), transparent 70%),
+  radial-gradient(700px 300px at 0 0, rgba(28,176,246,.07), transparent 70%); }
+.fpo-main table thead th { font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--duo-wolf); }
+.fpo-main table tbody tr { transition: background 120ms; }
+.fpo-main table tbody tr:hover { background: var(--duo-polar); }
+.fpo-main table td { font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .kpi { animation: duo-pop 320ms cubic-bezier(.2,.9,.3,1.3) both; }
+  .kpi:nth-child(2) { animation-delay: 50ms; } .kpi:nth-child(3) { animation-delay: 100ms; } .kpi:nth-child(4) { animation-delay: 150ms; }
+}

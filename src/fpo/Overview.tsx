@@ -1,3 +1,6 @@
+import { CurrencyInr, Scales, UsersThree } from "@phosphor-icons/react";
+import CropAvatar from "../components/CropAvatar";
+import Mascot, { MascotSays } from "../components/Mascot";
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
@@ -23,9 +26,10 @@ export default function Overview() {
   if (!o) return <div className="grid h-60 place-items-center"><Loader size="lg" /></div>;
 
   const kpis = [
-    { label: t("farmers"), value: o.farmers },
-    { label: t("openLots"), value: o.openLots },
-    { label: t("quantity"), value: `${o.quantity} ${t("qtl")}` },
+    { label: t("farmers"), value: o.farmers, icon: UsersThree, color: "var(--duo-blue)", tint: "var(--duo-blue-light)" },
+    { label: t("openLots"), value: o.openLots, icon: Package, color: "var(--duo-green)", tint: "var(--duo-green-light)" },
+    { label: t("quantity"), value: `${o.quantity} ${t("qtl")}`, icon: Scales, color: "var(--duo-orange)", tint: "#ffe8c7" },
+    { label: t("pendingPay"), value: rupee(o.pending), icon: CurrencyInr, color: "#e0a800", tint: "var(--duo-yellow-light)" },
   ];
   const needTruck = o.lots.find((l) => !l.truck && l.status !== "sold");
   const pins: Pin[] = [
@@ -37,24 +41,30 @@ export default function Overview() {
     <>
       <FpoHeader title={me?.fpoName} sub={`${t("overview")} · ${new Date().toLocaleDateString(undefined, { day: "numeric", month: "short" })}`} />
 
+      <div className="mb-5">
+        <MascotSays mood="wave" size={64}>
+          {t("fpoGreeting", { name: me?.name.split(" ")[0] ?? "", lots: o.openLots, pay: rupee(o.pending) })}
+        </MascotSays>
+      </div>
+
       <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
         {kpis.map((k) => (
-          <LayerCard key={k.label} className="p-4">
-            <Eyebrow>{k.label}</Eyebrow>
-            <p className="mt-1 text-3xl font-bold text-kumo-default">{k.value}</p>
-          </LayerCard>
+          <div key={k.label} className="kpi flex items-center gap-4 rounded-2xl border-2 border-b-4 p-4"
+            style={{ background: k.tint, borderColor: k.color }}>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl text-white" style={{ background: k.color }}><k.icon size={26} weight="fill" /></span>
+            <div className="min-w-0">
+              <p className="text-xs font-extrabold tracking-wider text-kumo-subtle uppercase">{k.label}</p>
+              <p className="truncate text-3xl font-black" style={{ color: k.color }}>{k.value}</p>
+            </div>
+          </div>
         ))}
-        <div className="rounded-lg bg-kumo-contrast p-4 text-kumo-base">
-          <p className="text-xs font-semibold uppercase tracking-wider opacity-70">{t("pendingPay")}</p>
-          <p className="mt-1 text-3xl font-bold">{rupee(o.pending)}</p>
-        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
         <LayerCard className="overflow-hidden p-0">
           <p className="border-b border-kumo-line px-4 py-3 font-bold text-kumo-default">{t("lots")}</p>
           {o.lots.length === 0 ? (
-            <Empty icon={<Package size={32} />} title={t("empty")} />
+            <Empty icon={<Mascot mood="think" size={72} />} title={t("empty")} />
           ) : (
             <Table>
               <Table.Header>
@@ -66,11 +76,11 @@ export default function Overview() {
               <Table.Body>
                 {o.lots.map((l) => (
                   <Table.Row key={l._id}>
-                    <Table.Cell><Link to={`/lots/${l._id}`} className="font-bold text-kumo-default underline">#{l.code}</Link></Table.Cell>
-                    <Table.Cell>{cropLabel(l.crop)}</Table.Cell>
+                    <Table.Cell><Link to={`/lots/${l._id}`} className="font-black text-[var(--duo-blue)] hover:underline">#{l.code}</Link></Table.Cell>
+                    <Table.Cell><span className="flex items-center gap-2 font-bold"><CropAvatar crop={l.crop} label={cropLabel(l.crop)} size={32} />{cropLabel(l.crop)}</span></Table.Cell>
                     <Table.Cell className="w-48"><Meter label={`${l.filledQty}/${l.targetQty} ${t("qtl")}`} value={l.filledQty} max={l.targetQty} showValue={false} /></Table.Cell>
                     <Table.Cell>{l.mandiName.replace(" APMC", "")}</Table.Cell>
-                    <Table.Cell>{l.truck ? l.truck.number : <Link to={`/lots/${l._id}`} className="font-semibold text-kumo-default underline">{t("assign")}</Link>}</Table.Cell>
+                    <Table.Cell>{l.truck ? l.truck.number : <Link to={`/lots/${l._id}`} className="font-extrabold text-[var(--duo-orange)] uppercase hover:underline">{t("assign")}</Link>}</Table.Cell>
                     <Table.Cell><StatusBadge status={l.status} /></Table.Cell>
                   </Table.Row>
                 ))}
