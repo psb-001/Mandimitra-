@@ -1,3 +1,4 @@
+import "./lib/audioUnlock";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { ConvexProvider, ConvexReactClient } from "convex/react";

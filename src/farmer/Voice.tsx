@@ -1,11 +1,12 @@
 import Mascot from "../components/Mascot";
+import { audioBlocked, unlockAllAudio } from "../lib/audioUnlock";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useConvex } from "convex/react";
 import { useTranslation } from "react-i18next";
 import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { Banner, Button, Input, Loader, Meter } from "@cloudflare/kumo";
-import { Microphone, Stop, X, ArrowRight, PaperPlaneRight } from "@phosphor-icons/react";
+import { Microphone, Stop, X, ArrowRight, PaperPlaneRight, SpeakerHigh } from "@phosphor-icons/react";
 import { api } from "../../convex/_generated/api";
 import { findVillage } from "../../convex/lib/villages";
 import { matchCrop } from "../../convex/lib/crops";
@@ -19,26 +20,10 @@ type Line = { who: "you" | "agent" | "tool"; text: string };
 
 /** M7 · Voice Conversation */
 
-// Mobile browsers (Brave/Chrome on Android, iOS Safari) block audio that starts outside a tap.
-// Unlock audio inside the tap, and keep nudging the agent's <audio> elements to play.
+// Mobile browsers (Brave/Chrome on Android, iOS Safari) hold audio back until a tap.
 const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-let audioCtx: AudioContext | null = null;
-function unlockAudio() {
-  try {
-    audioCtx ??= new (window.AudioContext || (window as any).webkitAudioContext)();
-    if (audioCtx.state === "suspended") void audioCtx.resume();
-    const b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource();
-    src.buffer = b; src.connect(audioCtx.destination); src.start(0);
-  } catch { /* no Web Audio */ }
-  playAgentAudio();
-}
-function playAgentAudio() {
-  document.querySelectorAll("audio").forEach((a) => {
-    a.muted = false;
-    a.volume = 1;
-    if (a.paused && a.srcObject) a.play().catch(() => {});
-  });
-}
+const unlockAudio = unlockAllAudio;
+const playAgentAudio = unlockAllAudio;
 
 export default function Voice() {
   return (
@@ -72,6 +57,7 @@ function VoiceInner() {
   const produceText = (items: Awaited<ReturnType<typeof myProduce>>) =>
     items.length ? items.map((p) => `${p.crop} ${p.qty} quintal (grade ${p.grade}, ready ${p.readyDate})`).join("; ") : "none listed";
   async function prefetchToken() {
+    if (IS_MOBILE) return; // phones connect over WebSocket; no WebRTC token needed
     if (!AGENT_ID) return;
     try {
       const r = await fetch(`https://api.elevenlabs.io/v1/convai/conversation/token?agent_id=${AGENT_ID}&source=react_sdk`);
@@ -130,6 +116,14 @@ function VoiceInner() {
       note: "Prices may change. Not guaranteed. Read rupee amounts exactly as given.",
     });
   }
+
+  // While a call is live, watch for audio the browser is holding back and offer a tap to play it.
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    if (!live) return setMuted(false);
+    const id = setInterval(() => setMuted(audioBlocked()), 500);
+    return () => clearInterval(id);
+  }, [live]);
 
   useEffect(() => {
     const kick = () => playAgentAudio();
@@ -280,6 +274,12 @@ function VoiceInner() {
         )}
       </ul>
 
+      {muted && (
+        <Button variant="primary" size="lg" icon={<SpeakerHigh weight="fill" />} className="mb-3 w-full justify-center"
+          onClick={() => { unlockAllAudio(); setTimeout(() => setMuted(audioBlocked()), 300); }}>
+          {t("tapToHear")}
+        </Button>
+      )}
       {err && <Banner variant="error" title={err} className="mb-3" />}
 
       <div className="flex flex-col items-center gap-2 pt-4">
