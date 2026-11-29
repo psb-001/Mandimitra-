@@ -1,16 +1,17 @@
 import Mascot from "../components/Mascot";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { useTranslation } from "react-i18next";
 import { Button, Empty, Input, LayerCard, Loader, Tabs } from "@cloudflare/kumo";
-import { ArrowLeft, Storefront } from "@phosphor-icons/react";
+import { ArrowLeft, Plus } from "@phosphor-icons/react";
 import { api } from "../../convex/_generated/api";
 import { useStableQuery } from "../lib/useStableQuery";
 import { useSession, useToken } from "../lib/session";
 import { useCrops } from "../lib/crops";
 import { rupee } from "../lib/format";
-import { CropPicker, Eyebrow } from "../components/ui";
+import { Eyebrow } from "../components/ui";
+import CropAvatar from "../components/CropAvatar";
 import MandiMap, { Pin } from "../components/MandiMap";
 
 const short = (n: string) => n.replace(" APMC", "");
@@ -23,11 +24,22 @@ export default function BestMandi() {
   const token = useToken();
   const { me } = useSession();
   const [params] = useSearchParams();
-  const [crop, setCrop] = useState(params.get("crop") ?? "onion");
+  const [crop, setCrop] = useState(params.get("crop") ?? "");
   const [qty, setQty] = useState(params.get("qty") ?? "20");
   const [grade, setGrade] = useState(params.get("grade") ?? "B");
+  // Only the farmer's own listed crops (latest listing per crop).
+  const produce = useQuery(api.produce.mine, { token });
+  const mine = (produce ?? []).filter((p, i, all) => all.findIndex((x) => x.crop === p.crop) === i);
+  const pick = (p: (typeof mine)[number]) => { setCrop(p.crop); setQty(String(p.qty)); setGrade(p.grade); };
+  useEffect(() => {
+    if (!produce?.length) return;
+    const own = mine.find((p) => p.crop === crop);
+    if (!own) pick(mine[0]);
+    else if (!params.get("qty")) pick(own);
+  }, [produce === undefined]); // eslint-disable-line react-hooks/exhaustive-deps
   const q = Math.max(1, Number(qty) || 1);
-  const r = useStableQuery(api.mandis.rank, me ? { crop, qty: q, lat: me.lat, lng: me.lng, grade } : "skip");
+  const isMine = mine.some((p) => p.crop === crop);
+  const r = useStableQuery(api.mandis.rank, me && isMine ? { crop, qty: q, lat: me.lat, lng: me.lng, grade } : "skip");
   const lots = useQuery(api.lots.nearby, { token });
   const cropLots = lots?.filter((l) => l.crop === crop && !l.joined) ?? [];
   const best = r?.top[0];
@@ -41,6 +53,16 @@ export default function BestMandi() {
        ...(r?.top ?? []).map((m, i) => ({ lat: m.lat, lng: m.lng, label: `${i + 1} · ${short(m.name)}`, kind: i === 0 ? ("best" as const) : ("mandi" as const) }))]
     : [];
 
+  if (produce === undefined) return <div className="grid h-60 place-items-center"><Loader /></div>;
+  if (produce.length === 0)
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="text-2xl font-bold text-kumo-default">{t("mandis")}</h1>
+        <Empty icon={<Mascot mood="think" size={80} />} title={t("mandisNeedProduce")}
+          contents={<Button variant="primary" icon={<Plus />} onClick={() => nav("/produce/new")}>{t("addProduce")}</Button>} />
+      </div>
+    );
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
@@ -48,7 +70,18 @@ export default function BestMandi() {
         <h1 className="text-2xl font-bold text-kumo-default">{cropLabel(crop)} · {q} {t("qtl")}</h1>
       </div>
 
-      <CropPicker value={crop} onChange={setCrop} />
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium text-kumo-default">{t("myProduce")}</span>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+          {mine.map((p) => (
+            <button key={p._id} type="button" onClick={() => pick(p)} data-active={p.crop === crop || undefined}
+              className="crop-chip flex shrink-0 items-center gap-2 rounded-2xl border-2 border-b-4 border-kumo-line bg-white py-1.5 pr-3 pl-1.5 font-extrabold text-kumo-default">
+              <CropAvatar crop={p.crop} label={cropLabel(p.crop)} size={34} />
+              <span className="text-left leading-tight">{cropLabel(p.crop)}<span className="block text-xs text-kumo-subtle">{p.qty} {t("qtl")} · {p.grade}</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-medium text-kumo-default">{t("qty")}</span>
         <Input aria-label={t("qty")} type="number" inputMode="decimal" min={1} value={qty} onChange={(e) => setQty(e.target.value)} size="sm" className="w-16 text-right" />
@@ -61,7 +94,7 @@ export default function BestMandi() {
       </div>
       <p className="-mt-2 text-xs text-kumo-subtle">{t("gradeHint")}</p>
 
-      {r === undefined ? (
+      {!isMine || r === undefined ? (
         <div className="grid h-40 place-items-center"><Loader /></div>
       ) : !best ? (
         <Empty icon={<Mascot mood="think" size={72} />} title={t("noPrice")} />
