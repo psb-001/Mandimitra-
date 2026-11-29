@@ -7,7 +7,10 @@ import Home from "./Home";
 import BestMandi from "./BestMandi";
 import Lots from "./Lots";
 import AddProduce from "./AddProduce";
-const Voice = lazy(() => import("./Voice"));
+const loadVoice = () => import("./Voice");
+const Voice = lazy(loadVoice);
+// Download the voice screen in the background so the mic opens instantly.
+if (typeof window !== "undefined") (window.requestIdleCallback ?? setTimeout)(() => void loadVoice());
 import Settings from "./Settings";
 
 export default function FarmerShell() {

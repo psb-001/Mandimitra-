@@ -42,6 +42,36 @@ function VoiceInner() {
     const items = await myProduce();
     return JSON.stringify(items.length ? { produce: items, unit: "quintal" } : { produce: [], note: "Farmer has not listed any produce yet." });
   }
+  // Connection warm-up: fetch the WebRTC token and the farmer's produce before the tap,
+  // so tapping the mic only has to join the call.
+  const warm = useRef<{ token?: string; at: number; produce?: string }>({ at: 0 });
+  const autoStarted = useRef(false);
+  const produceText = (items: Awaited<ReturnType<typeof myProduce>>) =>
+    items.length ? items.map((p) => `${p.crop} ${p.qty} quintal (grade ${p.grade}, ready ${p.readyDate})`).join("; ") : "none listed";
+  async function prefetchToken() {
+    if (!AGENT_ID) return;
+    try {
+      const r = await fetch(`https://api.elevenlabs.io/v1/convai/conversation/token?agent_id=${AGENT_ID}&source=react_sdk`);
+      const d = await r.json();
+      if (typeof d.token === "string") warm.current = { ...warm.current, token: d.token, at: Date.now() };
+    } catch {
+      /* the SDK fetches its own token if this fails */
+    }
+  }
+  useEffect(() => {
+    const tokenReady = prefetchToken();
+    myProduce().then((items) => (warm.current.produce = produceText(items))).catch(() => {});
+    // Tapped the mic on Home: start the call right away (one tap, not two).
+    if (new URLSearchParams(location.search).get("start") === "1" && !autoStarted.current) {
+      autoStarted.current = true;
+      history.replaceState(null, "", "/voice");
+      tokenReady.finally(() => toggleMic());
+    }
+    // Tokens are short-lived; keep a fresh one ready while the screen is open.
+    const id = setInterval(prefetchToken, 4 * 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+
   const [lines, setLines] = useState<Line[]>([]);
   const [mapLink, setMapLink] = useState<string | null>(null);
   const [err, setErr] = useState("");
@@ -78,21 +108,27 @@ function VoiceInner() {
     });
   }
 
-  async function start(textOnly: boolean) {
-    const items = await myProduce().catch(() => []);
-    const produce = items.length ? items.map((p) => `${p.crop} ${p.qty} quintal (grade ${p.grade}, ready ${p.readyDate})`).join("; ") : "none listed";
+  async function start(textOnly: boolean, transport: "webrtc" | "websocket" = "webrtc") {
+    const produce = warm.current.produce ?? produceText(await myProduce().catch(() => []));
+    // A pre-fetched token skips one round trip; it is single-use, so take it and refill.
+    const fresh = warm.current.token && Date.now() - warm.current.at < 5 * 60 * 1000 ? warm.current.token : undefined;
+    warm.current.token = undefined;
+    const useWebrtc = !textOnly && transport === "webrtc";
+    let connected = false;
     setErr("");
     setLines([]);
     setMapLink(null);
     conv.startSession({
-      agentId: AGENT_ID!,
-      connectionType: textOnly ? "websocket" : "webrtc",
+      ...(useWebrtc && fresh ? { conversationToken: fresh } : { agentId: AGENT_ID! }),
+      connectionType: useWebrtc ? "webrtc" : "websocket",
       textOnly,
       dynamicVariables: { farmer_name: me?.name.split(" ")[0] ?? "", village: me?.village ?? "", produce },
       // No language override: the agent starts in Marathi and auto-detects Hindi/English from speech.
       ...(textOnly ? { overrides: { conversation: { textOnly: true } } } : {}),
       clientTools: { get_best_mandi: getBestMandi, get_my_produce: getMyProduce },
       onConnect: () => {
+        connected = true;
+        prefetchToken();
         // A typed message queued before connecting is sent once the socket is up.
         if (pendingText.current) {
           const q = pendingText.current;
@@ -107,9 +143,15 @@ function VoiceInner() {
         // Typed lines are already shown locally; skip the server echo.
         if (text) setLines((l) => (who === "you" && l.at(-1)?.who === "you" && l.at(-1)?.text === text ? l : [...l, { who, text }]));
       },
-      onError: (message: string) => setErr(String(message)),
+      onError: (message: string) => {
+        // WebRTC can be blocked on strict Wi-Fi; retry once over WebSocket before showing an error.
+        if (useWebrtc && !connected) return;
+        setErr(String(message));
+      },
       onDisconnect: (d: { reason: string; message?: string; closeReason?: string }) => {
-        if (d.reason === "error") setErr(d.message || d.closeReason || "Disconnected");
+        if (d.reason !== "error") return;
+        if (useWebrtc && !connected) return void start(textOnly, "websocket");
+        setErr(d.message || d.closeReason || "Disconnected");
       },
     } as any);
   }
@@ -120,6 +162,8 @@ function VoiceInner() {
     if (!AGENT_ID) return setErr("VITE_ELEVENLABS_AGENT_ID missing in .env.local");
     if (!navigator.mediaDevices?.getUserMedia) return setErr(t("micBlocked"));
     try {
+      const perm = await navigator.permissions?.query({ name: "microphone" as PermissionName }).catch(() => null);
+      if (perm?.state === "granted") return void start(false);
       setAsking(true);
       // Mic permission prompt; time out so a blocked prompt doesn't look like a hang.
       const stream = await Promise.race([

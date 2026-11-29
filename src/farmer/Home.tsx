@@ -34,7 +34,7 @@ export default function Home() {
       </header>
 
       <LayerCard className="flex flex-col items-center gap-3 p-6 text-center">
-        <Button variant="primary" shape="circle" aria-label={t("tapToTalk")} onClick={() => nav("/voice")}
+        <Button variant="primary" shape="circle" aria-label={t("tapToTalk")} onClick={() => nav("/voice?start=1")}
           className="!size-28" icon={<Microphone size={48} weight="fill" />} />
         <p className="text-lg font-semibold text-kumo-default">{t("tapToTalk")}</p>
         <p className="text-sm text-kumo-subtle">{t("voiceHint")}</p>
