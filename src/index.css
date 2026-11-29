@@ -2,10 +2,177 @@
 @import "@cloudflare/kumo/styles/tailwind";
 @import "tailwindcss";
 
+/* ───────────── Duolingo-style theme over Kumo tokens ─────────────
+   Kumo components stay as-is; only their colour / shape tokens change.
+   Palette: Feather green, Macaw blue, Bee yellow, Cardinal red, Eel greys. */
+:root {
+  --duo-green: #58cc02;
+  --duo-green-dark: #58a700;
+  --duo-green-light: #d7ffb8;
+  --duo-lime: #a5ed6e;
+  --duo-blue: #1cb0f6;
+  --duo-blue-dark: #1899d6;
+  --duo-blue-light: #ddf4ff;
+  --duo-navy: #042c60;
+  --duo-yellow: #ffc800;
+  --duo-yellow-light: #fff5d3;
+  --duo-red: #ff4b4b;
+  --duo-red-dark: #ea2b2b;
+  --duo-orange: #ff9600;
+  --duo-swan: #e5e5e5; /* card / input border */
+  --duo-hare: #afafaf;
+  --duo-wolf: #777777;
+  --duo-eel: #4b4b4b;
+  --duo-polar: #f7f7f7;
+  --duo-radius: 12px;
+}
+
+@theme {
+  --font-sans: "Nunito", "Mukta", ui-rounded, system-ui, sans-serif;
+}
+
+:root {
+  --color-kumo-brand: var(--duo-green);
+  --color-kumo-brand-hover: #61e002;
+  --color-kumo-canvas: #ffffff;
+  --color-kumo-base: #ffffff;
+  --color-kumo-elevated: #ffffff;
+  --color-kumo-recessed: var(--duo-polar);
+  --color-kumo-tint: var(--duo-polar);
+  --color-kumo-fill: var(--duo-swan);
+  --color-kumo-fill-hover: #d9d9d9;
+  --color-kumo-control: #ffffff;
+  --color-kumo-line: var(--duo-swan);
+  --color-kumo-hairline: var(--duo-swan);
+  --color-kumo-contrast: var(--duo-navy);
+  --color-kumo-focus: var(--duo-blue);
+  --color-kumo-interact: var(--duo-blue);
+  --color-kumo-success: var(--duo-green-dark);
+  --color-kumo-success-tint: var(--duo-green-light);
+  --color-kumo-info: var(--duo-blue);
+  --color-kumo-info-tint: var(--duo-blue-light);
+  --color-kumo-warning: #cd7900;
+  --color-kumo-warning-tint: var(--duo-yellow-light);
+  --color-kumo-danger: var(--duo-red);
+  --color-kumo-danger-tint: #ffdfe0;
+  --text-color-kumo-default: var(--duo-eel);
+  --text-color-kumo-strong: #3c3c3c;
+  --text-color-kumo-subtle: var(--duo-wolf);
+  --text-color-kumo-link: var(--duo-blue);
+  --text-color-kumo-success: var(--duo-green-dark);
+  --kumo-button-emphasis-bg: var(--duo-green);
+  --kumo-button-emphasis-ring: transparent;
+}
+
 html, body, #root { height: 100%; }
-body { margin: 0; background: var(--color-kumo-canvas); color: var(--color-kumo-default, inherit); }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--duo-eel);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
 .leaflet-container { font: inherit; }
 
-/* Segmented tabs: equal-width segments that fill the bar (no empty tail). */
-.kumo-tabs-list { width: 100%; }
-.kumo-tabs-list > [role="tab"] { flex: 1 1 0; justify-content: center; }
+/* Headings: chunky, coloured */
+h1 { color: var(--duo-green); font-weight: 900; letter-spacing: -0.01em; }
+h2 { color: #3c3c3c; font-weight: 800; }
+
+/* ── Cards (LayerCard): 2px border + thicker bottom edge, no blur shadows ── */
+.rounded-lg.ring.ring-kumo-line,
+.rounded-lg.shadow-xs.ring {
+  border-radius: var(--duo-radius) !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border: 2px solid var(--duo-swan);
+  border-bottom-width: 4px;
+}
+button > .rounded-lg.ring:hover, a > .rounded-lg.ring:hover { background: var(--duo-polar); }
+
+/* ── Buttons: 3D pressable ── */
+[data-kumo-component="Button"] {
+  border-radius: var(--duo-radius) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  box-shadow: none !important;
+  transition: transform 80ms ease, border-bottom-width 80ms ease, filter 120ms ease;
+}
+/* Primary → Feather green with darker green base */
+[data-kumo-component="Button"][class*="emphasis-bg"] {
+  background: var(--duo-green) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border-bottom: 4px solid var(--duo-green-dark) !important;
+  text-transform: uppercase;
+}
+[data-kumo-component="Button"][class*="emphasis-bg"]:hover:not(:disabled) { filter: brightness(1.07); }
+/* Secondary → white with grey 3D edge, blue label */
+[data-kumo-component="Button"][class*="bg-kumo-base"] {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border: 2px solid var(--duo-swan) !important;
+  border-bottom-width: 4px !important;
+  color: var(--duo-blue) !important;
+  text-transform: uppercase;
+}
+/* Destructive variants → Cardinal red */
+[data-kumo-component="Button"][class*="danger"]:not([class*="bg-kumo-base"]) {
+  background: var(--duo-red) !important;
+  color: #fff !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border-bottom: 4px solid var(--duo-red-dark) !important;
+}
+/* Press: sink into the base edge */
+[data-kumo-component="Button"]:is([class*="emphasis-bg"], [class*="bg-kumo-base"], [class*="danger"]):active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px !important;
+}
+/* Ghost buttons stay flat, but in blue */
+[data-kumo-component="Button"][class*="hover:bg-kumo-tint"]:not([class*="bg-kumo-base"]) { color: var(--duo-blue) !important; }
+
+/* Round mic button keeps its circle */
+[data-kumo-component="Button"].rounded-full,
+[data-kumo-component="Button"][class*="!size-24"] { border-radius: 9999px !important; }
+
+/* ── Inputs / selects ── */
+input, textarea, [data-kumo-component="Select"], [role="combobox"] {
+  border-radius: var(--duo-radius) !important;
+}
+input:not([type="checkbox"]):not([type="radio"]), textarea, [data-kumo-component="Select"] {
+  background: var(--duo-polar) !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border: 2px solid var(--duo-swan) !important;
+}
+input:focus, textarea:focus { border-color: var(--duo-blue) !important; outline: none; }
+
+/* ── Segmented tabs: equal width; active tab blue outlined ── */
+.kumo-tabs-list { width: 100%; border-radius: var(--duo-radius) !important; background: var(--duo-polar) !important; border: 2px solid var(--duo-swan); }
+.kumo-tabs-list > [role="tab"] { flex: 1 1 0; justify-content: center; font-weight: 800; border-radius: 10px !important; }
+.kumo-tabs-list > [role="tab"][aria-selected="true"] { color: var(--duo-blue) !important; }
+.kumo-tabs-list [class*="indicator"], .kumo-tabs-list > span:not([role]) {
+  background: var(--duo-blue-light) !important;
+  border: 2px solid var(--duo-blue) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* ── Meters: thick rounded green bars ── */
+[role="progressbar"] { border-radius: 9999px; }
+
+/* ── Badges: bolder ── */
+[data-kumo-component="Badge"] { font-weight: 800; letter-spacing: 0.02em; }
+
+/* ── Bottom nav: active tab green ── */
+nav a[aria-current="page"] { color: var(--duo-green) !important; }
+
+/* Cheerful entrance */
+@media (prefers-reduced-motion: no-preference) {
+  main > * { animation: duo-pop 260ms cubic-bezier(.2,.9,.3,1.3) both; }
+  main > *:nth-child(2) { animation-delay: 40ms; }
+  main > *:nth-child(3) { animation-delay: 80ms; }
+  main > *:nth-child(4) { animation-delay: 120ms; }
+  @keyframes duo-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+}
+
+/* Money in hand: the hero number, in brand green */
+.text-3xl.font-bold, .text-2xl.font-bold:not(h1) { color: var(--duo-green-dark) !important; }

@@ -27,7 +27,7 @@ export default defineConfig({
         name: "Mandi Mitra",
         short_name: "Mandi Mitra",
         description: "Right mandi. Right price. In your language.",
-        theme_color: "#f6821f",
+        theme_color: "#58cc02",
         background_color: "#ffffff",
         display: "standalone",
         start_url: "/",

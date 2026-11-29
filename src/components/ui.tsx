@@ -30,7 +30,7 @@ export function Row({ label, value }: { label: ReactNode; value: ReactNode }) {
 }
 
 const BADGE: Record<string, any> = {
-  open: "neutral", buyer: "orange", truck: "blue", sold: "success",
+  open: "green", buyer: "orange", truck: "blue", sold: "success",
   pending: "warning", paid: "success", disputed: "error",
 };
 export function StatusBadge({ status }: { status: string }) {

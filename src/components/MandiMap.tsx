@@ -9,8 +9,8 @@ const token = (name: string, fallback: string) =>
 
 export default function MandiMap({ pins, height = 220 }: { pins: Pin[]; height?: number }) {
   const brand = token("--color-kumo-brand", "#f6821f");
-  const ink = token("--color-kumo-neutral-950", "#111");
-  const muted = token("--color-kumo-neutral-750", "#888");
+  const ink = token("--duo-navy", "#042c60");
+  const muted = token("--duo-blue", "#1cb0f6");
   const color = { you: ink, best: brand, mandi: muted, lot: brand };
   const you = pins.find((p) => p.kind === "you");
   const best = pins.find((p) => p.kind === "best");
