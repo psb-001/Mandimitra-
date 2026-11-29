@@ -1,0 +1,922 @@
+[
+  {
+    "market": "APMC Akola",
+    "district": "Akola",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 1500,
+    "maxPrice": 3500,
+    "modalPrice": 2800,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Paithan",
+    "district": "Chattrapati Sambhajinagar",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1500,
+    "maxPrice": 3400,
+    "modalPrice": 3005,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Bhusaval",
+    "district": "Jalgaon",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 2000,
+    "maxPrice": 3000,
+    "modalPrice": 2500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Nasik",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1550,
+    "maxPrice": 4000,
+    "modalPrice": 3200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Manmad",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1601,
+    "maxPrice": 2401,
+    "modalPrice": 2100,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Pimpalgaon Baswant",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Pole",
+    "minPrice": 1000,
+    "maxPrice": 3695,
+    "modalPrice": 3100,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Shevgaon",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 1400,
+    "modalPrice": 1400,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kopargaon",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 500,
+    "maxPrice": 2900,
+    "modalPrice": 2500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Amrawati(Frui & Veg. Market)",
+    "district": "Amarawati",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 2000,
+    "maxPrice": 4200,
+    "modalPrice": 3100,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Rahuri(Vambori)",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 200,
+    "maxPrice": 3500,
+    "modalPrice": 2700,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Nagpur",
+    "district": "Nagpur",
+    "crop": "onion",
+    "variety": "White",
+    "minPrice": 3000,
+    "maxPrice": 3500,
+    "modalPrice": 3375,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Lasalgaon(Niphad)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1400,
+    "maxPrice": 3299,
+    "modalPrice": 2960,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Lasalgaon(Vinchur)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 1200,
+    "maxPrice": 3400,
+    "modalPrice": 2800,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Khed(Chakan)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 1500,
+    "maxPrice": 4100,
+    "modalPrice": 3600,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Vaduj",
+    "district": "Satara",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 3000,
+    "maxPrice": 4500,
+    "modalPrice": 4000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Mangal Wedha",
+    "district": "Solapur",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 300,
+    "maxPrice": 4500,
+    "modalPrice": 2800,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Pimpri)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 4300,
+    "maxPrice": 4300,
+    "modalPrice": 4300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Shevgaon",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "1st Sort",
+    "minPrice": 2500,
+    "maxPrice": 3300,
+    "modalPrice": 2500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Prasanna Krushi Market, Tal Parnet, Dist Ahilyanagar",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 2610,
+    "maxPrice": 3810,
+    "modalPrice": 3210,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Chandrapur(Ganjwad)",
+    "district": "Chandrapur",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 2700,
+    "maxPrice": 4000,
+    "modalPrice": 3300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Rahuri(Vambori)",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 200,
+    "maxPrice": 3200,
+    "modalPrice": 2400,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Newasa(Ghodegaon)",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 1000,
+    "maxPrice": 3500,
+    "modalPrice": 2500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Nagpur",
+    "district": "Nagpur",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 3000,
+    "maxPrice": 4000,
+    "modalPrice": 3750,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kamthi",
+    "district": "Nagpur",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 4000,
+    "maxPrice": 5000,
+    "modalPrice": 4650,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kolhapur",
+    "district": "Kolhapur",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 1000,
+    "maxPrice": 4700,
+    "modalPrice": 3000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Navapur",
+    "district": "Nandurbar",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 3000,
+    "maxPrice": 4000,
+    "modalPrice": 3300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Manmad",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 400,
+    "maxPrice": 2885,
+    "modalPrice": 2700,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Chandwad",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 1205,
+    "maxPrice": 3185,
+    "modalPrice": 2490,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Sangli(Phale, Bhajipala Market)",
+    "district": "Sangli",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 700,
+    "maxPrice": 3700,
+    "modalPrice": 2200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Solapur",
+    "district": "Solapur",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 200,
+    "maxPrice": 4500,
+    "modalPrice": 2250,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Pandharpur",
+    "district": "Solapur",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 400,
+    "maxPrice": 3800,
+    "modalPrice": 2200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Shree Sairaj Krushi Market, Dist Ahilyanagar",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 600,
+    "maxPrice": 4100,
+    "modalPrice": 2400,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Shevgaon",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "2nd Sort",
+    "minPrice": 1500,
+    "maxPrice": 2400,
+    "modalPrice": 2400,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Lasalgaon(Niphad)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 2000,
+    "maxPrice": 2712,
+    "modalPrice": 2691,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Jalgaon",
+    "district": "Jalgaon",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 937,
+    "maxPrice": 2777,
+    "modalPrice": 1877,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Lasalgaon(Vinchur)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1000,
+    "maxPrice": 2800,
+    "modalPrice": 2550,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Dindori(Vani)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 2411,
+    "maxPrice": 3941,
+    "modalPrice": 2925,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Yeola",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 441,
+    "maxPrice": 2800,
+    "modalPrice": 2300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Yeola",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 801,
+    "maxPrice": 2952,
+    "modalPrice": 2400,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Jamkhed",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 500,
+    "maxPrice": 3500,
+    "modalPrice": 2000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kopargaon",
+    "district": "Ahilyanagar",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 400,
+    "maxPrice": 2736,
+    "modalPrice": 2401,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Chattrapati Sambhajinagar",
+    "district": "Chattrapati Sambhajinagar",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 200,
+    "maxPrice": 3600,
+    "modalPrice": 1900,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Dharashiv",
+    "district": "Dharashiv",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 700,
+    "maxPrice": 4000,
+    "modalPrice": 2350,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Pimpalgaon Baswant",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 1600,
+    "maxPrice": 3801,
+    "modalPrice": 3500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Junnar(Narayangaon)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Chinchwad",
+    "minPrice": 600,
+    "maxPrice": 4000,
+    "modalPrice": 2300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Manjri)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 2500,
+    "maxPrice": 4500,
+    "modalPrice": 3500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Moshi)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Local",
+    "minPrice": 1200,
+    "maxPrice": 4000,
+    "modalPrice": 2600,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur",
+    "district": "Solapur",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 4000,
+    "modalPrice": 3000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Shirpur",
+    "district": "Dhule",
+    "crop": "onion",
+    "variety": "Red",
+    "minPrice": 800,
+    "maxPrice": 3125,
+    "modalPrice": 2700,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Ramtek",
+    "district": "Nagpur",
+    "crop": "onion",
+    "variety": "Unhali",
+    "minPrice": 4000,
+    "maxPrice": 5000,
+    "modalPrice": 4500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Nashik(Devlali)",
+    "district": "Nashik",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 900,
+    "maxPrice": 1600,
+    "modalPrice": 1450,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Manjri)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 5,
+    "maxPrice": 10,
+    "modalPrice": 8,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Moshi)",
+    "district": "Pune",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 15,
+    "maxPrice": 15,
+    "modalPrice": 15,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Solapur",
+    "district": "Solapur",
+    "crop": "onion",
+    "variety": "Other",
+    "minPrice": 400,
+    "maxPrice": 700,
+    "modalPrice": 500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Vadgaonpeth",
+    "district": "Kolhapur",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 1000,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Khed(Chakan)",
+    "district": "Pune",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 800,
+    "maxPrice": 1300,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Mangal Wedha",
+    "district": "Solapur",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 500,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Shrirampur",
+    "district": "Ahilyanagar",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1000,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Chandrapur(Ganjwad)",
+    "district": "Chandrapur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 600,
+    "maxPrice": 1200,
+    "modalPrice": 800,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Dharashiv",
+    "district": "Dharashiv",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 600,
+    "maxPrice": 1500,
+    "modalPrice": 1050,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Bhusaval",
+    "district": "Jalgaon",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1000,
+    "maxPrice": 1500,
+    "modalPrice": 1200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Rahuri",
+    "district": "Ahilyanagar",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 1500,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Moshi)",
+    "district": "Pune",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 700,
+    "maxPrice": 1000,
+    "modalPrice": 850,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kalmeshwar",
+    "district": "Nagpur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 615,
+    "maxPrice": 1000,
+    "modalPrice": 805,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Vai",
+    "district": "Satara",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 800,
+    "maxPrice": 1300,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Jalgaon",
+    "district": "Jalgaon",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 1200,
+    "modalPrice": 850,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Vita",
+    "district": "Sangli",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1500,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Pandharpur",
+    "district": "Solapur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 1700,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Akluj",
+    "district": "Solapur",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 700,
+    "maxPrice": 1500,
+    "modalPrice": 1300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Pimpri)",
+    "district": "Pune",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 1000,
+    "maxPrice": 1200,
+    "modalPrice": 1100,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Amrawati(Frui & Veg. Market)",
+    "district": "Amarawati",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 1000,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Chattrapati Sambhajinagar",
+    "district": "Chattrapati Sambhajinagar",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 300,
+    "maxPrice": 1200,
+    "modalPrice": 750,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kamthi",
+    "district": "Nagpur",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 800,
+    "maxPrice": 1000,
+    "modalPrice": 950,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Sangamner",
+    "district": "Ahilyanagar",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 500,
+    "maxPrice": 1500,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Nagpur",
+    "district": "Nagpur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 2000,
+    "maxPrice": 2500,
+    "modalPrice": 2375,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Nagpur",
+    "district": "Nagpur",
+    "crop": "tomato",
+    "variety": "Local",
+    "minPrice": 1200,
+    "maxPrice": 1700,
+    "modalPrice": 1575,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Kolhapur",
+    "district": "Kolhapur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 600,
+    "maxPrice": 1200,
+    "modalPrice": 900,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Navapur",
+    "district": "Nandurbar",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 600,
+    "maxPrice": 1500,
+    "modalPrice": 1039,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Pune(Manjri)",
+    "district": "Pune",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1000,
+    "maxPrice": 2000,
+    "modalPrice": 1500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Panvel",
+    "district": "Raigad",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1500,
+    "maxPrice": 2000,
+    "modalPrice": 1750,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Solapur",
+    "district": "Solapur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 300,
+    "maxPrice": 1600,
+    "modalPrice": 1000,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Ramtek",
+    "district": "Nagpur",
+    "crop": "tomato",
+    "variety": "Other",
+    "minPrice": 1000,
+    "maxPrice": 1400,
+    "modalPrice": 1200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Akola",
+    "district": "Akola",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 6400,
+    "maxPrice": 7670,
+    "modalPrice": 7200,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Murtizapur",
+    "district": "Akola",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 7250,
+    "maxPrice": 7755,
+    "modalPrice": 7505,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Amarawati",
+    "district": "Amarawati",
+    "crop": "soybean",
+    "variety": "Other",
+    "minPrice": 7250,
+    "maxPrice": 7600,
+    "modalPrice": 7425,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Khamgaon",
+    "district": "Buldhana",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 6700,
+    "maxPrice": 7750,
+    "modalPrice": 7225,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Bhoom",
+    "district": "Dharashiv",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 7700,
+    "maxPrice": 7700,
+    "modalPrice": 7700,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Tuljapur",
+    "district": "Dharashiv",
+    "crop": "soybean",
+    "variety": "Other",
+    "minPrice": 7000,
+    "maxPrice": 7700,
+    "modalPrice": 7500,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Umared",
+    "district": "Nagpur",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 6800,
+    "maxPrice": 7800,
+    "modalPrice": 7300,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "Lasalgaon(Niphad)",
+    "district": "Nashik",
+    "crop": "soybean",
+    "variety": "Other",
+    "minPrice": 5000,
+    "maxPrice": 7801,
+    "modalPrice": 7700,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Parbhani",
+    "district": "Parbhani",
+    "crop": "soybean",
+    "variety": "Yellow",
+    "minPrice": 7700,
+    "maxPrice": 7800,
+    "modalPrice": 7750,
+    "date": "28/11/2026"
+  },
+  {
+    "market": "APMC Vaduj",
+    "district": "Satara",
+    "crop": "soybean",
+    "variety": "Other",
+    "minPrice": 7100,
+    "maxPrice": 7300,
+    "modalPrice": 7200,
+    "date": "28/11/2026"
+  }
+]

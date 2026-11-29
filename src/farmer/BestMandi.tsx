@@ -1,0 +1,112 @@
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "convex/react";
+import { useTranslation } from "react-i18next";
+import { Button, Empty, Input, LayerCard, Loader, Tabs } from "@cloudflare/kumo";
+import { ArrowLeft, Storefront } from "@phosphor-icons/react";
+import { api } from "../../convex/_generated/api";
+import { useStableQuery } from "../lib/useStableQuery";
+import { useSession, useToken } from "../lib/session";
+import { useCrops } from "../lib/crops";
+import { rupee } from "../lib/format";
+import { CropPicker, Eyebrow } from "../components/ui";
+import MandiMap, { Pin } from "../components/MandiMap";
+
+const short = (n: string) => n.replace(" APMC", "");
+
+/** M4 · Best Mandi + Map */
+export default function BestMandi() {
+  const { t } = useTranslation();
+  const { label: cropLabel } = useCrops();
+  const nav = useNavigate();
+  const token = useToken();
+  const { me } = useSession();
+  const [params] = useSearchParams();
+  const [crop, setCrop] = useState(params.get("crop") ?? "onion");
+  const [qty, setQty] = useState(params.get("qty") ?? "20");
+  const q = Math.max(1, Number(qty) || 1);
+  const r = useStableQuery(api.mandis.rank, me ? { crop, qty: q, lat: me.lat, lng: me.lng } : "skip");
+  const lots = useQuery(api.lots.nearby, { token });
+  const cropLots = lots?.filter((l) => l.crop === crop && !l.joined) ?? [];
+  const best = r?.top[0];
+  const [sort, setSort] = useState<"money" | "km">("money");
+  // Rank number always reflects money-in-hand order, whichever sort is shown.
+  const ranked = (r?.top ?? []).map((m, i) => ({ ...m, rank: i + 1 }));
+  const others = (sort === "km" ? [...ranked].sort((a, b) => a.km - b.km) : ranked).filter((m) => m.rank !== 1);
+
+  const pins: Pin[] = me
+    ? [{ lat: me.lat, lng: me.lng, label: t("you"), kind: "you" },
+       ...(r?.top ?? []).map((m, i) => ({ lat: m.lat, lng: m.lng, label: `${i + 1} · ${short(m.name)}`, kind: i === 0 ? ("best" as const) : ("mandi" as const) }))]
+    : [];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" shape="square" aria-label={t("back")} icon={<ArrowLeft size={22} />} onClick={() => nav(-1)} />
+        <h1 className="text-2xl font-bold text-kumo-default">{cropLabel(crop)} · {q} {t("qtl")}</h1>
+      </div>
+
+      <CropPicker value={crop} onChange={setCrop} />
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium text-kumo-default">{t("qty")}</span>
+        <Input aria-label={t("qty")} type="number" inputMode="decimal" min={1} value={qty} onChange={(e) => setQty(e.target.value)} size="sm" className="w-16 text-right" />
+      </div>
+
+      {r === undefined ? (
+        <div className="grid h-40 place-items-center"><Loader /></div>
+      ) : !best ? (
+        <Empty icon={<Storefront size={32} />} title={t("noPrice")} />
+      ) : (
+        <>
+          <MandiMap pins={pins} />
+
+          <LayerCard className="p-4 !ring-2 !ring-kumo-brand">
+            <Eyebrow>1 · {t("bestForYou")}</Eyebrow>
+            <div className="mt-1 flex items-baseline justify-between">
+              <p className="text-xl font-bold text-kumo-default">{short(best.name)}</p>
+              <p className="text-sm text-kumo-subtle">≈ {best.km} {t("km")}</p>
+            </div>
+            <div className="flex items-end justify-between">
+              <p className="text-sm text-kumo-subtle">{rupee(best.modalPrice)}{t("perQtl")} − {rupee(best.costsPerQtl)} {t("costsShort")}</p>
+              <p className="text-3xl font-bold text-kumo-default">{rupee(best.total)}</p>
+            </div>
+            {r.nearestTotal !== null && best.total > r.nearestTotal && (
+              <p className="mt-2 text-sm font-semibold text-kumo-success">+{rupee(best.total - r.nearestTotal)} {t("extra")} ({short(r.nearestName ?? "")})</p>
+            )}
+          </LayerCard>
+
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-semibold text-kumo-default">{t("allMandis", { n: ranked.length })}</h2>
+          </div>
+          <Tabs value={sort} onValueChange={(v) => setSort(v as "money" | "km")}
+            tabs={[{ value: "money", label: t("sortMoney") }, { value: "km", label: t("sortKm") }]} />
+
+          {others.map((m) => (
+            <LayerCard key={m.mandiId} className="flex items-center gap-3 px-4 py-3">
+              <span className="w-6 shrink-0 text-sm text-kumo-subtle">{m.rank}</span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold text-kumo-default">{short(m.name)}</p>
+                <p className="text-xs text-kumo-subtle">
+                  {m.district} · ≈ {m.km} {t("km")} · {rupee(m.modalPrice)}{t("perQtl")} − {rupee(m.costsPerQtl)}
+                </p>
+              </div>
+              <span className="shrink-0 font-bold text-kumo-default">{rupee(m.total)}</span>
+            </LayerCard>
+          ))}
+
+          <p className="text-xs text-kumo-subtle">{t("source")}: Agmarknet, {best.date} · {t("mayChange")}</p>
+
+          {cropLots.length > 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-kumo-contrast p-4 text-kumo-base">
+              <div>
+                <p className="font-semibold">{t("lotNearby", { n: cropLots[0].memberCount, crop: cropLabel(crop) })}</p>
+                <p className="text-sm opacity-80">{t("lotNearbySub")}</p>
+              </div>
+              <Button variant="secondary" onClick={() => nav("/lots")}>{t("joinLot")}</Button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

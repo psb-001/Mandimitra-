@@ -1,0 +1,20 @@
+[
+  { "key": "lasalgaon", "name": "Lasalgaon APMC", "aliases": ["lasalgaon"], "district": "Nashik", "lat": 20.15, "lng": 74.2333, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "pimpalgaon", "name": "Pimpalgaon Baswant APMC", "aliases": ["pimpalgaon"], "district": "Nashik", "lat": 20.1667, "lng": 73.9833, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "nashik", "name": "Nashik APMC", "aliases": ["nasik", "nashik"], "district": "Nashik", "lat": 19.9975, "lng": 73.7898, "commissionPct": 5, "labourPerQtl": 18 },
+  { "key": "manmad", "name": "Manmad APMC", "aliases": ["manmad"], "district": "Nashik", "lat": 20.25, "lng": 74.4333, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "yeola", "name": "Yeola APMC", "aliases": ["yeola"], "district": "Nashik", "lat": 20.0425, "lng": 74.4894, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "niphad", "name": "Niphad APMC", "aliases": ["niphad"], "district": "Nashik", "lat": 20.08, "lng": 74.11, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "sinnar", "name": "Sinnar APMC", "aliases": ["sinnar"], "district": "Nashik", "lat": 19.85, "lng": 74.0, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "chandvad", "name": "Chandvad APMC", "aliases": ["chandvad"], "district": "Nashik", "lat": 20.33, "lng": 74.25, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "malegaon", "name": "Malegaon APMC", "aliases": ["malegaon"], "district": "Nashik", "lat": 20.55, "lng": 74.53, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "satana", "name": "Satana APMC", "aliases": ["satana"], "district": "Nashik", "lat": 20.6, "lng": 74.2, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "kalvan", "name": "Kalvan APMC", "aliases": ["kalvan", "kalwan"], "district": "Nashik", "lat": 20.5, "lng": 74.03, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "umrane", "name": "Umrane APMC", "aliases": ["umrane"], "district": "Nashik", "lat": 20.45, "lng": 74.32, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "pune", "name": "Pune APMC", "aliases": ["pune"], "district": "Pune", "lat": 18.5204, "lng": 73.8567, "commissionPct": 6, "labourPerQtl": 20 },
+  { "key": "junnar", "name": "Junnar APMC", "aliases": ["junnar"], "district": "Pune", "lat": 19.2, "lng": 73.88, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "ahmednagar", "name": "Ahmednagar APMC", "aliases": ["ahmednagar", "ahmadnagar"], "district": "Ahmednagar", "lat": 19.0948, "lng": 74.748, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "rahuri", "name": "Rahuri APMC", "aliases": ["rahuri"], "district": "Ahmednagar", "lat": 19.39, "lng": 74.65, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "sangamner", "name": "Sangamner APMC", "aliases": ["sangamner"], "district": "Ahmednagar", "lat": 19.57, "lng": 74.21, "commissionPct": 4, "labourPerQtl": 15 },
+  { "key": "kopargaon", "name": "Kopargaon APMC", "aliases": ["kopargaon"], "district": "Ahmednagar", "lat": 19.88, "lng": 74.48, "commissionPct": 4, "labourPerQtl": 15 }
+]
