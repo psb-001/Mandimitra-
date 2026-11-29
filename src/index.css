@@ -198,8 +198,10 @@ nav a[aria-current="page"] { color: var(--duo-green) !important; }
 }
 
 /* ── Switch: Duolingo green instead of Tailwind blue ── */
-[data-kumo-component="Switch"][aria-checked="true"] { background: var(--duo-green) !important; --tw-ring-color: var(--duo-green-dark) !important; }
-[data-kumo-component="Switch"][aria-checked="false"] { background: var(--duo-swan) !important; }
+[data-kumo-component="Switch"] { --tw-ring-shadow: 0 0 #0000 !important; }
+[data-kumo-component="Switch"][aria-checked="true"] { background: var(--duo-green) !important; box-shadow: 0 0 0 2px var(--duo-green-dark) !important; }
+[data-kumo-component="Switch"][aria-checked="false"] { background: var(--duo-swan) !important; box-shadow: 0 0 0 2px #d0d0d0 !important; }
+[data-kumo-component="Switch"] > div { background: #fff !important; }
 
 /* ── Select triggers match inputs (polar fill, 2px border, bold) ── */
 [data-kumo-component="Select"][data-kumo-part="trigger"] {
