@@ -32,6 +32,55 @@ Built for **Pune Hacks · PS04** by team **Unknown God** (Prathamesh Bhujbal).
 | 🏢 **FPO dashboard** | Create lots, set buyer and offer, assign trucks, mark payments, view farmers, and browse every produce photo with the farmer's name, village and phone (one-tap call). |
 | 📱 **Installable PWA** | Installs to the home screen, starts with a splash screen, works offline for saved screens and map tiles, and is light on rural networks. |
 
+## PS04 coverage: MandiLens, Transparent Markets and Collective Selling
+
+How Mandi Mitra answers the problem statement. ✅ built and working · 🟡 partly built · ⏳ not built yet (roadmap).
+
+### Possible directions
+
+| PS04 direction | Status | What Mandi Mitra does today |
+|---|---|---|
+| Compare mandi prices from trusted sources, showing **date, market, commodity, grade and unit** | ✅ | Prices come from **Agmarknet (data.gov.in)**, the Government of India source. Every mandi card shows market name, commodity, **₹/quintal**, min–modal–max range, the **price date** and the source. The farmer picks **grade A / B / C**, and the price is mapped onto the day's range. |
+| Estimate **net realization** after transport, handling and other declared costs, not just headline price | ✅ / 🟡 | Ranking is by **money in hand** = grade price − transport (₹2.5/km/qtl) − mandi commission % − labour/handling per qtl, times quantity, with the cost breakdown shown. Shared lots cut transport by about 40%. 🟡 Costs are **declared defaults per mandi**; farmers can't yet enter their own transport quote. |
+| Enable **FPOs / farmer groups to aggregate produce** and signal quantities to **verified buyers** | 🟡 | ✅ **Group lots**: the FPO creates a lot (crop, grade, target quantity, pickup point, target mandi, closing date), farmers join or leave, and filled vs target quantity updates live. ✅ The FPO sees all members' listed produce with **geotagged photo proof** of quality. 🟡 The buyer and offer price are entered by the FPO. ⏳ There's no buyer login, buyer verification (KYC/GST) or bidding yet. |
+| Track **order status, weighing records, delivery milestones and payment confirmations** | 🟡 | ✅ Lot stage tracker: **Collecting → Buyer fixed → Truck booked → Sold**, visible to every member, with truck number, driver phone and pickup. ✅ Payments per farmer: **pending / paid** with **UPI reference**, and the farmer can **flag "not received"** (disputed). ⏳ **Weighing records** (weighbridge slip, actual vs declared weight) aren't built. |
+| **Multilingual voice and text** interfaces, plus simple **explainers on grading** and buyer requirements | ✅ / 🟡 | ✅ The full app is in **Marathi, Hindi and English**. ✅ The **voice agent** (ElevenLabs) talks in all three, knows the farmer's produce and calls the live price tool; a text box sits alongside. ✅ A grade explainer (A = best, near top price · B = average · C = damaged/small) sits next to the grade picker. 🟡 There are no detailed **buyer quality specs** per crop yet (size, moisture, colour). |
+
+### Target users
+
+| User | Status |
+|---|---|
+| Farmers | ✅ Mobile PWA, voice-first |
+| FPOs / cooperatives | ✅ Desktop dashboard (lots, farmers, photos, trucks, payments) |
+| Verified buyers | ⏳ Captured as buyer name and offer on a lot; no buyer portal yet |
+| Logistics providers | 🟡 Truck number and driver phone per lot; no transporter app or booking |
+| Rural enterprises | ⏳ Not addressed yet |
+
+### SaaS / sustainability model (planned)
+
+- **Free for farmers**, always.
+- **FPO / cooperative SaaS** subscription for the dashboard: lots, members, photo proof, payments, reports.
+- **Buyer dashboard** with a **small transaction fee** per matched collective lot.
+- Optional paid add-ons: SMS/IVR price alerts, logistics booking.
+
+None of the billing is built; this is the intended model.
+
+### Impact we can measure
+
+| Metric | How Mandi Mitra measures it | Status |
+|---|---|---|
+| Price discovery improvement | ₹ extra money in hand vs the nearest mandi, shown on every best-mandi result | ✅ per query · ⏳ aggregate report |
+| Collective lots matched | Lots created, filled, given a buyer and sold; FPO dashboard shows open lots and total quantity | ✅ |
+| Payment cycle time | Lot sold date → payment marked paid (timestamps stored) | 🟡 data stored, no report yet |
+| Reduction in unsold / wasted produce | Listed produce vs produce sold through lots | ⏳ |
+
+### Honest limits
+
+- **No guaranteed prices.** Every result says prices are today's Agmarknet rates and can change. The app gives estimates, not promises.
+- Agmarknet updates once a day and some mandis don't report every crop, so a crop can show "no price today".
+- Photo checks verify **location and time**, not quality. Phones often strip photo GPS, so many photos show "Phone location only". AI grading from photos is on the roadmap.
+- The voice agent needs an internet connection; offline mode covers saved screens only.
+
 ## How the "money in hand" ranking works
 
 ```
