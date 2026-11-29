@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { currentLocation } from "./photo";
 
+let lastFix: GeolocationPosition | null = null;
+
 export type GeoState = "granted" | "prompt" | "denied" | "unsupported";
 
 /** Real browser location permission (not just the saved consent flag), with a request() that triggers the prompt. */
@@ -24,8 +26,11 @@ export function useLocationPermission() {
   }, []);
 
   const request = useCallback(async () => {
+    // Reuse the fix fetched in the background if it is fresh.
+    if (lastFix && Date.now() - lastFix.timestamp < 120_000) return lastFix;
     try {
       const pos = await currentLocation();
+      lastFix = pos;
       setState("granted");
       setAccuracy(Math.round(pos.coords.accuracy));
       return pos;
@@ -35,6 +40,11 @@ export function useLocationPermission() {
       throw e;
     }
   }, []);
+
+  // Warm a location fix as soon as permission is known, so photo uploads don't wait for GPS.
+  useEffect(() => {
+    if (state === "granted" && !lastFix) request().catch(() => {});
+  }, [state, request]);
 
   return { state, accuracy, request };
 }

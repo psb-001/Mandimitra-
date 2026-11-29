@@ -57,13 +57,17 @@ export default function AddProduce() {
     setBusy(true);
     try {
       // Location is mandatory: it ties the photo to where the farmer actually is.
-      const pos = await loc.request().catch(() => {
+      // Get it while photos are being shrunk and uploaded, all in parallel.
+      const posP = loc.request().catch(() => {
         throw new Error(t("needLocation"));
       });
-      for (const file of files) {
-        const exif = await readExif(file);
-        const blob = await shrink(file);
-        const storageId = (await uploadTo(await uploadUrl({ token }), blob)) as Id<"_storage">;
+      posP.catch(() => {});
+      const done = await Promise.all(files.map(async (file) => {
+        const [exif, blob, url] = await Promise.all([readExif(file), shrink(file), uploadUrl({ token })]);
+        return { exif, blob, storageId: (await uploadTo(url, blob)) as Id<"_storage"> };
+      }));
+      const pos = await posP;
+      for (const { exif, blob, storageId } of done) {
         setShots((s) => [
           ...s,
           {
