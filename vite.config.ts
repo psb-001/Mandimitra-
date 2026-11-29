@@ -15,7 +15,9 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
+        navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//, /\.[a-z0-9]+$/i],
+        globPatterns: ["**/*.{js,css,html,svg,png,ico,webmanifest}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           { urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\//, handler: "CacheFirst",
@@ -30,6 +32,7 @@ export default defineConfig({
         theme_color: "#58cc02",
         background_color: "#ffffff",
         display: "standalone",
+        display_override: ["standalone", "minimal-ui"],
         start_url: "/",
         id: "/",
         scope: "/",
