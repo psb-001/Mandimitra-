@@ -1,3 +1,4 @@
+import Mascot from "../components/Mascot";
 import { useState } from "react";
 import { Button, Radio } from "@cloudflare/kumo";
 import { Lang, setLang } from "../i18n";
@@ -10,7 +11,7 @@ export default function LanguageSelect({ onDone }: { onDone: () => void }) {
     <div className="flex min-h-full items-center justify-center bg-kumo-canvas px-6">
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <img src="/icon.svg" alt="" className="size-16" />
+          <Mascot mood="wave" size={120} />
           <h1 className="text-3xl font-bold text-kumo-default">Mandi Mitra</h1>
           <p className="text-kumo-subtle">Choose your language · भाषा निवडा</p>
         </div>

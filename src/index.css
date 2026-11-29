@@ -210,3 +210,37 @@ nav a[aria-current="page"] { color: var(--duo-green) !important; }
 
 /* Field labels: bold like Duolingo form labels */
 label { font-weight: 800 !important; color: #3c3c3c; }
+
+
+/* ── Mascot motion ── */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { transform-origin: 50% 100%; animation: mascot-idle 2.8s ease-in-out infinite; }
+  .mascot-sprout { transform-origin: 60px 32px; animation: mascot-sprout 2.8s ease-in-out infinite; }
+  .mascot-wave .mascot-arm-r, .mascot-cheer .mascot-arm-r { transform-origin: 98px 80px; animation: mascot-wave .9s ease-in-out infinite; }
+  .mascot-cheer { animation: mascot-jump 1s cubic-bezier(.3,1.6,.5,1) infinite; }
+  .mascot-talk .mascot-mouth { transform-origin: 60px 94px; animation: mascot-talk .28s ease-in-out infinite alternate; }
+  .mascot-think { animation: mascot-tilt 2s ease-in-out infinite; }
+  @keyframes mascot-idle { 0%,100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-3px) scale(1.02,.98); } }
+  @keyframes mascot-sprout { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  @keyframes mascot-wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+  @keyframes mascot-jump { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+  @keyframes mascot-talk { from { transform: scaleY(.45); } to { transform: scaleY(1.1); } }
+  @keyframes mascot-tilt { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+}
+/* Speech bubble tail pointing at the mascot */
+.mascot-bubble::before { content: ""; position: absolute; left: -10px; bottom: 14px; border: 8px solid transparent; border-right-color: var(--duo-swan); }
+.mascot-bubble::after { content: ""; position: absolute; left: -6px; bottom: 15px; border: 7px solid transparent; border-right-color: #fff; }
+
+/* Chat bubbles: farmer in blue, Mitra in white */
+.chat-you { background: var(--duo-blue); border-color: var(--duo-blue-dark); color: #fff; }
+.chat-agent { background: #fff; border-color: var(--duo-swan); color: var(--duo-eel); }
+
+/* Crop avatars pop in */
+@media (prefers-reduced-motion: no-preference) {
+  .crop-avatar { animation: duo-pop 320ms cubic-bezier(.2,.9,.3,1.4) both; }
+}
+
+/* Coloured page washes so screens aren't plain white */
+main { background:
+  radial-gradient(600px 260px at 100% -40px, rgba(88,204,2,.10), transparent 70%),
+  radial-gradient(500px 240px at -10% 0, rgba(28,176,246,.08), transparent 70%); }

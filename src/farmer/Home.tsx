@@ -1,3 +1,5 @@
+import CropAvatar from "../components/CropAvatar";
+import Mascot, { MascotSays } from "../components/Mascot";
 import { PhotoStrip } from "../components/PhotoProof";
 import InstallApp from "../components/InstallApp";
 import { Link, useNavigate } from "react-router-dom";
@@ -26,12 +28,13 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex items-start justify-between">
-        <div>
-          <p className="text-kumo-subtle">{t("hello")},</p>
-          <h1 className="text-3xl font-bold text-kumo-default">{me?.name.split(" ")[0]}</h1>
-        </div>
-        <LangSwitch onChange={(lang) => update({ token, lang })} />
+      <header className="flex flex-col gap-1">
+        <div className="flex justify-end"><LangSwitch onChange={(lang) => update({ token, lang })} /></div>
+        <MascotSays mood="wave" size={76}>
+          <span className="block text-sm text-kumo-subtle">{t("hello")},</span>
+          <span className="block text-2xl font-black text-[var(--duo-green)]">{me?.name.split(" ")[0]}!</span>
+          <span className="block text-sm">{t("mascotHome")}</span>
+        </MascotSays>
       </header>
 
       <LayerCard className="flex flex-col items-center gap-3 p-6 text-center">
@@ -65,11 +68,12 @@ export default function Home() {
           <Button variant="ghost" size="sm" icon={<Plus />} onClick={() => nav("/produce/new")}>{t("add")}</Button>
         </div>
         {produce === undefined ? null : produce.length === 0 ? (
-          <Empty size="sm" icon={<Plant size={32} />} title={t("empty")} />
+          <Empty size="sm" icon={<Mascot mood="think" size={64} />} title={t("mascotNoProduce")} />
         ) : (
           produce.map((p) => (
             <LayerCard key={p._id} className="flex items-center gap-3 p-4">
-              <div className="flex-1">
+              <CropAvatar crop={p.crop} label={cropLabel(p.crop)} size={52} />
+              <div className="min-w-0 flex-1">
                 <p className="text-lg font-semibold text-kumo-default">{cropLabel(p.crop)} · {p.qty} {t("qtl")}</p>
                 <p className="text-sm text-kumo-subtle">{t("grade")} {p.grade} · {t("readyDate")} {p.readyDate}</p>
                 {!!p.photos?.length && <div className="mt-2"><PhotoStrip photos={p.photos} size={48} /></div>}

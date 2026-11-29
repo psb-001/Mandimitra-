@@ -1,3 +1,4 @@
+import Mascot from "../components/Mascot";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useConvex } from "convex/react";
@@ -231,11 +232,14 @@ function VoiceInner() {
 
       <ul className="flex flex-1 flex-col gap-3 overflow-y-auto" aria-live="polite">
         {lines.length === 0 && <li className="self-start rounded-lg bg-kumo-recessed px-4 py-3 text-kumo-default">{t("voiceHint")}</li>}
+        <li className="pointer-events-none sticky top-0 z-10 -mb-2 flex justify-center">
+          <Mascot size={88} mood={conv.isSpeaking ? "talk" : lines.at(-1)?.who === "tool" ? "think" : live ? "happy" : "wave"} />
+        </li>
         {lines.map((l, i) =>
           l.who === "tool" ? (
             <li key={i}><Eyebrow>{l.text}</Eyebrow></li>
           ) : (
-            <li key={i} className={`max-w-[85%] rounded-lg px-4 py-3 ${l.who === "you" ? "self-end bg-kumo-contrast text-kumo-base" : "self-start bg-kumo-recessed text-kumo-default"}`}>
+            <li key={i} className={`chat-bubble max-w-[85%] rounded-2xl border-2 border-b-4 px-4 py-3 font-bold ${l.who === "you" ? "chat-you self-end" : "chat-agent self-start"}`}>
               {l.text}
             </li>
           ),

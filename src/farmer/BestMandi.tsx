@@ -1,3 +1,4 @@
+import Mascot from "../components/Mascot";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "convex/react";
@@ -63,13 +64,16 @@ export default function BestMandi() {
       {r === undefined ? (
         <div className="grid h-40 place-items-center"><Loader /></div>
       ) : !best ? (
-        <Empty icon={<Storefront size={32} />} title={t("noPrice")} />
+        <Empty icon={<Mascot mood="think" size={72} />} title={t("noPrice")} />
       ) : (
         <>
           <MandiMap pins={pins} />
 
           <LayerCard className="p-4 !ring-2 !ring-kumo-brand">
-            <Eyebrow>1 · {t("bestForYou")}</Eyebrow>
+            <div className="flex items-center justify-between gap-2">
+              <Eyebrow>1 · {t("bestForYou")}</Eyebrow>
+              <Mascot mood="cheer" size={44} className="-mt-2 -mb-3" />
+            </div>
             <div className="mt-1 flex items-baseline justify-between">
               <p className="text-xl font-bold text-kumo-default">{short(best.name)}</p>
               <p className="text-sm text-kumo-subtle">≈ {best.km} {t("km")}</p>

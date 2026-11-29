@@ -1,3 +1,5 @@
+import CropAvatar from "../components/CropAvatar";
+import Mascot from "../components/Mascot";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
@@ -85,7 +87,7 @@ function Nearby() {
   const open = nearby?.filter((l) => !l.joined) ?? [];
 
   if (nearby === undefined) return <div className="flex justify-center py-12"><Loader /></div>;
-  if (open.length === 0) return <Empty icon={<UsersThree size={32} />} title={t("empty")} />;
+  if (open.length === 0) return <Empty icon={<Mascot mood="think" size={72} />} title={t("empty")} />;
   return (
     <>
       {me && (
@@ -96,7 +98,7 @@ function Nearby() {
         <button key={l._id} className="text-left" onClick={() => setJoining(l)}>
           <LayerCard className="flex flex-col gap-2 p-4 hover:bg-kumo-elevated">
             <div className="flex justify-between">
-              <p className="font-bold text-kumo-default">Lot #{l.code} · {cropLabel(l.crop)}</p>
+              <p className="flex items-center gap-2 font-bold text-kumo-default"><CropAvatar crop={l.crop} label={cropLabel(l.crop)} size={36} />Lot #{l.code} · {cropLabel(l.crop)}</p>
               <span className="text-sm text-kumo-subtle">≈ {l.km} {t("km")}</span>
             </div>
             <Meter label={`${l.filledQty}/${l.targetQty} ${t("qtl")} · ${l.memberCount} ${t("farmers")} · ${t("closes")} ${l.closesOn}`}
@@ -153,14 +155,14 @@ function Mine() {
   const leave = useMutation(api.lots.leave);
   const [leaving, setLeaving] = useState<Id<"lots"> | null>(null);
   if (mine === undefined) return <div className="flex justify-center py-12"><Loader /></div>;
-  if (mine.length === 0) return <Empty icon={<UsersThree size={32} />} title={t("empty")} />;
+  if (mine.length === 0) return <Empty icon={<Mascot mood="think" size={72} />} title={t("mascotNoLots")} />;
 
   return (
     <div className="flex flex-col gap-6">
       {mine.map((l) => {
         return (
           <section key={l._id} className="flex flex-col gap-3">
-            <h2 className="text-xl font-bold text-kumo-default">Lot #{l.code} · {cropLabel(l.crop)}</h2>
+            <h2 className="flex items-center gap-2 text-xl font-bold text-kumo-default"><CropAvatar crop={l.crop} label={cropLabel(l.crop)} size={40} />Lot #{l.code} · {cropLabel(l.crop)}</h2>
             <Meter label={`${l.filledQty} / ${l.targetQty} ${t("qtl")} ${t("filled")} · ${l.memberCount} ${t("farmers")}`}
               customValue={`${t("yourShare")} ${l.myQty} ${t("qtl")}`} value={l.filledQty} max={l.targetQty} />
             <LotSteps status={l.payment?.status === "paid" ? "sold" : l.status === "sold" ? "truck" : l.status} first="joinedStep" />

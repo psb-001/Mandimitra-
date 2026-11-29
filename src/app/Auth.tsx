@@ -1,3 +1,4 @@
+import Mascot from "../components/Mascot";
 import DemoSwitch from "../components/DemoSwitch";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -58,7 +59,7 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
     <div className="min-h-full bg-kumo-canvas md:grid md:place-items-center md:py-10">
       <form onSubmit={submit} className="mx-auto flex w-full max-w-sm flex-col gap-5 px-6 py-10 md:rounded-xl md:bg-kumo-base md:p-10 md:ring md:ring-kumo-line">
         <div className="flex items-center justify-between">
-          <img src="/icon.svg" alt="" className="size-12" />
+          <Mascot mood="wave" size={64} />
           <LangSwitch />
         </div>
 
